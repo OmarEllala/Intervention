@@ -61,7 +61,6 @@ h1, h2, h3, p { margin-top: 0; }
 .art-star { position: absolute; top: 54px; right: 64px; color: #e1b244; font-size: 27px; }
 .art-scribble { position: absolute; right: 11px; bottom: 21px; color: #79877d; font-family: Georgia, serif; font-size: 14px; font-style: italic; transform: rotate(-7deg); }
 .art-scribble span { color: #bd913d; font-size: 21px; }
-.builder-section { max-width: 1020px; margin: 0 auto; padding: 5px 22px 73px; scroll-margin-top: 30px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin: 0 2px 21px; }
 .section-heading h2, .results-heading h2 { margin: 9px 0 0; font-family: Manrope, sans-serif; font-size: 25px; letter-spacing: -.8px; }
 .step-indicator { display: flex; align-items: center; gap: 10px; padding-bottom: 5px; color: var(--green); font-size: 10px; font-weight: 700; }
@@ -125,7 +124,13 @@ textarea { width: 100%; min-height: 73px; padding: 12px; resize: vertical; borde
 .problem-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
 .problem-tag { color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .difficulty { padding: 5px 8px; border-radius: 20px; color: #867348; background: #f8f3e5; font-size: 9px; }
-.problem-prompt { margin: 0 0 16px; font-size: 14px; line-height: 1.6; }
+.problem-prompt-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.problem-prompt { flex: 1; min-width: 0; margin: 0 0 16px; font-size: 14px; line-height: 1.6; }
+.speak-question-button { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #dfe8df; border-radius: 7px; color: #245c4b; background: #f5f8f5; font-size: 10px; font-weight: 700; cursor: pointer; }
+.speak-question-button:hover { border-color: #a9c1b0; background: #edf4ef; }
+.speak-question-button:focus-visible { outline: 3px solid rgba(36,92,75,.22); outline-offset: 2px; }
+.speech-status { margin: -8px 0 13px; color: #a54638; font-size: 11px; line-height: 1.5; }
+.speech-privacy-note { margin: 13px 0; color: #8e9991; font-size: 10px; line-height: 1.6; }
 .solution { padding: 14px 15px; border-radius: 8px; background: #f7f9f6; }
 .solution h4 { margin: 0 0 9px; color: #44594e; font-size: 10px; }
 .solution ol { margin: 0; padding-left: 18px; color: #64716c; font-size: 11px; line-height: 1.8; }
@@ -171,7 +176,6 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
   .hero h1 { margin-top: 17px; font-size: clamp(39px, 11vw, 50px); letter-spacing: -2px; }
   .hero-copy > p { max-width: 440px; font-size: 13px; }
   .hero-art { top: 272px; right: 50%; transform: translateX(50%) scale(.82); transform-origin: top center; }
-  .builder-section { padding: 15px 14px 54px; }
   .section-heading h2 { font-size: 21px; }
   .step-indicator { font-size: 9px; }
   .mode-tabs { padding: 0 9px; }
@@ -188,6 +192,8 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
   .results-heading h2 { font-size: 21px; }
   .reset-button { white-space: nowrap; }
   .problem-card { padding: 17px; }
+  .problem-prompt-row { align-items: flex-start; gap: 10px; }
+  .speak-question-button { padding: 8px; white-space: nowrap; }
   .how-section { padding: 48px 22px 55px; grid-template-columns: 1fr; gap: 28px; }
   .how-steps { gap: 14px; }
   .how-step h3 { font-size: 10px; line-height: 1.4; }
@@ -200,26 +206,8 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
 .hero { min-height: 390px; }
 .hero h1 span { color: #245c4b; }
 .proof-mark { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #dfe8df; border-radius: 50%; color: #245c4b; background: #fff; font-size: 8px; font-weight: 800; }
-.builder-section { padding-top: 0; }
 .form-content { padding-bottom: 24px; }
-.locked-select select { color: #60736a; font-weight: 700; }
-.assessment-config-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.assessment-filter-note { margin: 11px 0 0; color: #78847c; line-height: 1.6; }
-.standards-heading { margin-top: 25px; display: flex; align-items: end; justify-content: space-between; gap: 18px; }
-.standards-heading p { margin: 6px 0 0; }
 .selection-count { padding: 6px 9px; border-radius: 20px; color: #476254; background: #edf4ef; font-size: 9px; font-weight: 700; white-space: nowrap; }
-.skill-list { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.skill-option { min-width: 0; min-height: 92px; padding: 13px 14px; border: 1px solid #e6eae5; border-radius: 9px; background: #fff; transition: border-color .15s, background .15s; }
-.skill-option:has(input:checked) { border-color: #9cbdab; background: #f5f9f6; }
-.skill-select-label { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; }
-.skill-select-label input { width: 16px; height: 16px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #245c4b; }
-.skill-copy { display: flex; flex-direction: column; gap: 5px; }
-.skill-domain { color: #8d9991; font-size: 8px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; }
-.skill-name { color: #34443b; font-size: 11px; line-height: 1.45; }
-.skill-code { color: #79867e; font-size: 9px; }
-.skill-progress-status { width: max-content; padding: 4px 7px; border-radius: 12px; color: #5e6a64; background: #f0f2f1; font-size: 8px; font-weight: 700; }
-.skill-progress-status.needs-work { color: #81612c; background: #fbf5e7; }
-.skill-filter-empty { grid-column: 1 / -1; margin: 0; padding: 19px; border: 1px dashed #dfe7df; border-radius: 8px; color: #758179; text-align: center; font-size: 11px; line-height: 1.6; }
 .standard-details { margin: 8px 0 0 27px; }
 .standard-details summary { color: #55705f; font-size: 9px; font-weight: 700; cursor: pointer; }
 .standard-statement { margin: 7px 0 4px; color: #68746d; font-size: 9px; line-height: 1.65; }
@@ -262,15 +250,8 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
 .field-error { color: #a54638; }
 .hero-art .card-equation strong { font-size: 18px; letter-spacing: -.5px; }
 
-@media (max-width: 800px) {
-  .assessment-config-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 600px) {
-  .assessment-config-grid { grid-template-columns: 1fr; }
   .hero { min-height: 540px; }
-  .skill-list { grid-template-columns: 1fr; }
-  .standards-heading { align-items: flex-start; }
   .options-row, .submit-row { align-items: stretch; flex-direction: column; }
   .privacy-note { max-width: none; }
   .submit-row .generate-button { width: 100%; }
@@ -286,6 +267,7 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
 .student-form { display: grid; gap: 10px; }
 .student-form .field { gap: 8px; }
 .student-form .input-wrap { height: 40px; }
+.student-form .select-wrap { height: 40px; }
 .student-form .input-wrap input { width: 100%; height: 100%; padding: 0 11px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; }
 .add-student-button { width: 100%; min-width: 0; }
 .roster-title { margin: 23px 0 10px; color: #536159; font-size: 10px; text-transform: uppercase; letter-spacing: .7px; }
@@ -297,13 +279,14 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
 .progress-pane { min-width: 0; padding: 23px; }
 .tracker-empty { min-height: 180px; display: grid; place-items: center; color: #87918a; text-align: center; font-size: 12px; line-height: 1.7; }
 .tracker-heading { margin-bottom: 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.selected-student-details { min-width: 0; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
 .tracker-heading h3 { margin: 7px 0 0; font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -.5px; overflow-wrap: anywhere; }
+.assigned-grade-field { width: 185px; gap: 6px; }
+.assigned-grade-field .select-wrap { height: 37px; }
 .progress-overview { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
 .progress-count { padding: 6px 8px; border-radius: 16px; color: #79847d; background: #f1f3f1; font-size: 8px; font-weight: 700; white-space: nowrap; }
 .progress-count.needs-work { color: #8a6930; background: #fbf5e7; }
 .progress-count.mastered { color: #3d7050; background: #eaf3ec; }
-.tracker-grade-field { max-width: 220px; margin-bottom: 13px; gap: 6px; }
-.tracker-grade-field .select-wrap { height: 37px; }
 .tracker-skills { display: grid; gap: 8px; }
 .tracker-skill { min-width: 0; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #e9ede9; border-radius: 8px; }
 .tracker-skill-copy { min-width: 0; display: grid; gap: 4px; }
@@ -323,24 +306,40 @@ footer { min-height: 68px; padding: 0 max(calc((100vw - 976px) / 2), 5.3vw); dis
   .tracker-card { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); }
   .roster-pane, .progress-pane { padding: 18px; }
   .tracker-skill { align-items: flex-start; flex-direction: column; }
+  .tracker-skill-main { width: 100%; align-items: flex-start; }
   .status-options { flex-wrap: wrap; }
 }
 @media (max-width: 600px) {
   .tracker-section { padding: 0 14px 52px; }
   .tracker-card { grid-template-columns: 1fr; }
   .roster-pane { border-right: 0; border-bottom: 1px solid #edf0ec; }
-  .tracker-heading { flex-direction: column; }
+  .tracker-heading, .selected-student-details { flex-direction: column; }
   .progress-overview { justify-content: flex-start; }
   .tracker-skill { align-items: flex-start; }
+  .assessment-selection-heading { align-items: flex-start; flex-direction: column; }
+  .tracker-skill-main { flex-direction: row; }
   .status-choice { font-size: 9px; }
 }
 
 .tracker-controls { margin-bottom: 14px; display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
-.tracker-grade-field { margin: 0; }
+.tracker-grade-note { margin: 0 auto 0 0; }
 .show-mastered-control { min-height: 37px; display: inline-flex; align-items: center; gap: 7px; color: #647168; font-size: 10px; cursor: pointer; }
 .show-mastered-control input { accent-color: #34735a; }
 .report-print-button { color: #315d49; border-color: #cbd9ce; font-size: 11px; }
 .tracker-skills-empty { margin: 0; padding: 20px; border: 1px dashed #dfe7df; border-radius: 8px; color: #758179; text-align: center; font-size: 11px; line-height: 1.6; }
+.assessment-selection-heading { margin: 20px 0 12px; padding: 15px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid #e1ebe3; border-radius: 9px; background: #f7faf7; }
+.assessment-selection-heading strong { display: block; margin-top: 6px; color: #35493d; font-size: 12px; }
+.assessment-selection-heading p { margin: 5px 0 0; line-height: 1.55; }
+.tracker-skill { align-items: center; }
+.tracker-skill:has(.assessment-skill-choice input:checked) { border-color: #9cbdab; background: #f5f9f6; }
+.tracker-skill-main { min-width: 0; display: flex; align-items: center; gap: 11px; }
+.assessment-skill-choice { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; color: #54705f; font-size: 9px; font-weight: 700; cursor: pointer; }
+.assessment-skill-choice input { width: 16px; height: 16px; margin: 0; accent-color: #245c4b; }
+.assessment-skill-choice input:disabled { cursor: not-allowed; }
+.assessment-builder-controls { margin-top: 18px; padding-top: 2px; border-top: 1px solid #edf0ec; }
+.assessment-builder-controls .ai-option { margin-top: 16px; }
+.assessment-builder-controls .student-label { margin-top: 15px; }
+.assessment-builder-controls .standards-notice { margin-top: 16px; }
 .assessment-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .assessment-actions .reset-button { white-space: nowrap; }
 .assessment-submit-actions { display: flex; align-items: center; gap: 8px; }

@@ -1,5 +1,3 @@
-const gradeSelect = document.querySelector("#grade");
-const skillList = document.querySelector("#skill-list");
 const setupForm = document.querySelector("#setup-form");
 const assessmentForm = document.querySelector("#assessment-form");
 const errorMessage = document.querySelector("#form-error");
@@ -10,15 +8,18 @@ const resultsSection = document.querySelector("#results");
 const studentForm = document.querySelector("#student-form");
 const studentNameInput = document.querySelector("#student-name");
 const studentRoster = document.querySelector("#student-roster");
-const assessmentStudentSelect = document.querySelector("#assessment-student");
-const trackerGradeSelect = document.querySelector("#tracker-grade");
+const newStudentGradeSelect = document.querySelector("#new-student-grade");
+const selectedStudentGradeSelect = document.querySelector("#selected-student-grade");
 const trackerSkills = document.querySelector("#tracker-skills");
-const trackerContent = document.querySelector("#tracker-content");
+const trackerContent = setupForm;
 const trackerEmpty = document.querySelector("#tracker-empty");
 const showMasteredCheckbox = document.querySelector("#show-mastered");
 const rosterError = document.querySelector("#roster-error");
 const printDocument = document.querySelector("#print-document");
 const studentLabelInput = document.querySelector("#student-label");
+const selectionCount = document.querySelector("#selection-count");
+const assessmentScopeNote = document.querySelector("#assessment-scope-note");
+const standardsNotice = document.querySelector("#standards-notice");
 const trackerStorageKey = "beam.student-progress.v1";
 const progressStatuses = [
   { value: "not started", label: "Not started", className: "not-started" },
@@ -29,8 +30,12 @@ let standardsDocument;
 let activeAssessment = [];
 let studentData = { students: [], selectedStudentId: null };
 let studentStorageAvailable = true;
-let assessmentStudentId = null;
-let assessmentStudentChoiceMade = false;
+let renderedStudentId = null;
+let assessmentBuilding = false;
+let activeAssessmentGrade = null;
+let activeAssessmentStudentName = "";
+let activeSpeechPlayback = null;
+const assessmentSelection = new Set();
 
 function addText(parent, tag, className, text) {
   const element = document.createElement(tag);
@@ -41,101 +46,62 @@ function addText(parent, tag, className, text) {
 }
 
 function currentGrade() {
-  return standardsDocument.grades.find((grade) => grade.id === gradeSelect.value);
+  const student = selectedStudent();
+  if (!standardsDocument || !student || !student.gradeId) return null;
+  return standardsDocument.grades.find((grade) => grade.id === student.gradeId) || null;
 }
 
 function selectedSkills() {
   const grade = currentGrade();
-  const ids = new Set(
-    [...skillList.querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value),
+  const student = selectedStudent();
+  if (!grade || !student) return [];
+  return grade.skills.filter(
+    (skill) =>
+      assessmentSelection.has(skill.id) &&
+      (student.progress[skill.id] || "not started") !== "mastered",
   );
-  return grade.skills.filter((skill) => ids.has(skill.id));
 }
 
 function updateSelectionCount() {
-  const count = skillList.querySelectorAll('input[type="checkbox"]:checked').length;
-  const available = skillList.querySelectorAll('input[type="checkbox"]').length;
-  document.querySelector("#selection-count").textContent =
-    `${count} selected · ${available} available · ${count} question${count === 1 ? "" : "s"}`;
-}
-
-function populateGrade(grade) {
-  gradeSelect.replaceChildren();
-  standardsDocument.grades.forEach((entry) => {
-    const option = document.createElement("option");
-    option.value = entry.id;
-    option.textContent = entry.label;
-    gradeSelect.append(option);
-  });
-  gradeSelect.value = grade ? grade.id : standardsDocument.grades[0].id;
-  renderSkills();
-}
-
-function renderSkills() {
+  const count = assessmentSelection.size;
   const grade = currentGrade();
-  skillList.replaceChildren();
-  if (!grade) return;
+  selectionCount.textContent = `${count} selected · ${8 - count} remaining`;
+  assessmentScopeNote.textContent = !selectedStudent()
+    ? "Select a student to choose assessment skills from their progress."
+    : grade
+      ? `Choose up to 8 ${grade.label} skills marked Not started or Needs work. Mastered skills cannot be selected.`
+      : "Assign a grade to this student to show skills and build an assessment.";
 
-  const student = selectedAssessmentStudent();
-  const availableSkills = student
-    ? grade.skills.filter((skill) => (student.progress[skill.id] || "not started") !== "mastered")
-    : grade.skills;
-  const filterNote = document.querySelector("#assessment-filter-note");
-  if (student) {
-    const notStarted = availableSkills.filter(
-      (skill) => (student.progress[skill.id] || "not started") === "not started",
-    ).length;
-    const needsWork = availableSkills.length - notStarted;
-    filterNote.textContent =
-      `Showing ${notStarted} Not started and ${needsWork} Needs work skills for ${student.name}. Mastered skills are excluded.`;
-  } else {
-    filterNote.textContent =
-      "Choose a student above to filter out mastered skills. Without a student filter, all standards are available.";
-  }
-
-  if (!availableSkills.length) {
-    addText(
-      skillList,
-      "p",
-      "skill-filter-empty",
-      `${student.name} has no skills marked Not started or Needs work for ${grade.label}. Update their progress in the tracker or clear the student filter.`,
-    );
-    document.querySelector("#grade-note").textContent = `${grade.skills.length} standards listed for this grade.`;
-    updateSelectionCount();
-    return;
-  }
-
-  availableSkills.forEach((skill) => {
-    const card = document.createElement("article");
-    card.className = "skill-option";
-    const label = document.createElement("label");
-    label.className = "skill-select-label";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = skill.id;
-    checkbox.addEventListener("change", updateSelectionCount);
-    const copy = document.createElement("div");
-    copy.className = "skill-copy";
-    addText(copy, "span", "skill-domain", skill.domain);
-    addText(copy, "strong", "skill-name", skill.name);
-    addText(copy, "span", "skill-code", skill.code);
-    if (student) {
-      const status = progressStatuses.find(
-        (entry) => entry.value === (student.progress[skill.id] || "not started"),
-      );
-      addText(copy, "span", `skill-progress-status ${status.className}`, status.label);
-    }
-    label.append(checkbox, copy);
-    card.append(label);
-    appendStandardDetails(card, skill);
-    skillList.append(card);
+  buildButton.disabled =
+    assessmentBuilding ||
+    !standardsDocument ||
+    !selectedStudent() ||
+    !grade ||
+    count < 1 ||
+    count > 8;
+  studentNameInput.disabled = assessmentBuilding || !studentStorageAvailable;
+  studentForm.querySelector('button[type="submit"]').disabled =
+    assessmentBuilding || !standardsDocument || !studentStorageAvailable;
+  newStudentGradeSelect.disabled = assessmentBuilding || !standardsDocument || !studentStorageAvailable;
+  selectedStudentGradeSelect.disabled =
+    assessmentBuilding || !selectedStudent() || !studentStorageAvailable;
+  showMasteredCheckbox.disabled = assessmentBuilding;
+  aiMode.disabled = assessmentBuilding;
+  studentLabelInput.disabled = assessmentBuilding;
+  studentRoster.querySelectorAll("button[data-student-id]").forEach((button) => {
+    button.disabled = assessmentBuilding || !studentStorageAvailable;
   });
-
-  document.querySelector("#grade-note").textContent =
-    grade.id === "HS"
-      ? "High-school standards are grouped by conceptual category in the source."
-      : `${grade.skills.length} standards listed for this grade.`;
-  updateSelectionCount();
+  trackerSkills.querySelectorAll("input[data-assessment-skill-id]").forEach((input) => {
+    input.disabled = assessmentBuilding || input.dataset.assessmentDisabled === "true";
+  });
+  trackerSkills.querySelectorAll("button[data-status]").forEach((button) => {
+    button.disabled = assessmentBuilding || !studentStorageAvailable;
+  });
+  buildButton.setAttribute("aria-busy", String(assessmentBuilding));
+  if (!assessmentBuilding) {
+    buildButton.querySelector("span").textContent =
+      aiMode.checked ? "Generate AI check" : "Build sample check";
+  }
 }
 
 function appendStandardDetails(parent, skill) {
@@ -159,8 +125,9 @@ function disableStudentControls() {
   studentForm.querySelectorAll("input, button").forEach((control) => {
     control.disabled = true;
   });
-  trackerGradeSelect.disabled = true;
-  trackerSkills.querySelectorAll("button").forEach((button) => {
+  newStudentGradeSelect.disabled = true;
+  selectedStudentGradeSelect.disabled = true;
+  trackerSkills.querySelectorAll("button, input").forEach((button) => {
     button.disabled = true;
   });
 }
@@ -181,6 +148,11 @@ function readStudentData() {
         typeof student.name === "string" &&
         student.name.trim().length > 0 &&
         student.name.length <= 80 &&
+        (student.gradeId === undefined ||
+          student.gradeId === null ||
+          (typeof student.gradeId === "string" &&
+            student.gradeId.length > 0 &&
+            student.gradeId.length <= 20)) &&
         student.progress &&
         typeof student.progress === "object" &&
         !Array.isArray(student.progress) &&
@@ -223,32 +195,6 @@ function selectedStudent() {
   return studentData.students.find((student) => student.id === studentData.selectedStudentId);
 }
 
-function selectedAssessmentStudent() {
-  return studentData.students.find((student) => student.id === assessmentStudentId);
-}
-
-function renderAssessmentStudentOptions() {
-  const preferredId = assessmentStudentChoiceMade
-    ? assessmentStudentId
-    : studentData.selectedStudentId;
-  assessmentStudentId = studentData.students.some((student) => student.id === preferredId)
-    ? preferredId
-    : null;
-
-  assessmentStudentSelect.replaceChildren();
-  const allOption = document.createElement("option");
-  allOption.value = "";
-  allOption.textContent = "All standards (no student filter)";
-  assessmentStudentSelect.append(allOption);
-  studentData.students.forEach((student) => {
-    const option = document.createElement("option");
-    option.value = student.id;
-    option.textContent = student.name;
-    assessmentStudentSelect.append(option);
-  });
-  assessmentStudentSelect.value = assessmentStudentId || "";
-}
-
 function renderStudentRoster() {
   studentRoster.replaceChildren();
   if (!studentData.students.length) {
@@ -277,7 +223,12 @@ function allStandards() {
 function renderProgressOverview(student) {
   const overview = document.querySelector("#progress-overview");
   overview.replaceChildren();
-  const skills = allStandards();
+  const grade = standardsDocument.grades.find((entry) => entry.id === student.gradeId);
+  if (!grade) {
+    addText(overview, "span", "progress-count", "Assign a grade to view skill counts");
+    return;
+  }
+  const skills = grade.skills;
   const counts = progressStatuses.map((status) => ({
     ...status,
     count: skills.filter((skill) => (student.progress[skill.id] || "not started") === status.value).length,
@@ -288,16 +239,14 @@ function renderProgressOverview(student) {
 }
 
 function trackerReportSkills(student) {
-  const selectedGrade = trackerGradeSelect.value;
-  return standardsDocument.grades
-    .filter((grade) => selectedGrade === "all" || grade.id === selectedGrade)
-    .flatMap((grade) =>
-      grade.skills.map((skill) => ({
+  const grade = standardsDocument.grades.find((entry) => entry.id === student.gradeId);
+  return grade
+    ? grade.skills.map((skill) => ({
         ...skill,
         gradeLabel: grade.label,
         status: student.progress[skill.id] || "not started",
-      })),
-    );
+      }))
+    : [];
 }
 
 function renderTrackerSkills() {
@@ -305,41 +254,69 @@ function renderTrackerSkills() {
   trackerSkills.replaceChildren();
   if (!student || !standardsDocument) return;
 
-  const gradeId = trackerGradeSelect.value;
-  const grades = standardsDocument.grades.filter((grade) => gradeId === "all" || grade.id === gradeId);
-  let visibleSkillCount = 0;
-  grades.forEach((grade) => {
-    grade.skills.forEach((skill) => {
-      const currentStatus = student.progress[skill.id] || "not started";
-      if (currentStatus === "mastered" && !showMasteredCheckbox.checked) return;
-      visibleSkillCount += 1;
-      const card = document.createElement("article");
-      card.className = "tracker-skill";
-      const copy = document.createElement("div");
-      copy.className = "tracker-skill-copy";
-      addText(copy, "span", "tracker-skill-domain", `${grade.label} · ${skill.domain}`);
-      addText(copy, "strong", "tracker-skill-name", skill.name);
-      addText(copy, "span", "tracker-skill-code", skill.code);
-      appendStandardDetails(copy, skill);
+  const grade = currentGrade();
+  if (!grade) {
+    addText(
+      trackerSkills,
+      "p",
+      "tracker-skills-empty",
+      "Assign a grade / level above to show this student's skills.",
+    );
+    updateSelectionCount();
+    return;
+  }
 
-      const options = document.createElement("div");
-      options.className = "status-options";
-      options.setAttribute("role", "group");
-      options.setAttribute("aria-label", `Progress for ${skill.code}`);
-      progressStatuses.forEach((status) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = `status-choice ${status.className}`;
-        button.textContent = status.label;
-        button.dataset.skillId = skill.id;
-        button.dataset.status = status.value;
-        button.setAttribute("aria-pressed", String(status.value === currentStatus));
-        button.disabled = !studentStorageAvailable;
-        options.append(button);
-      });
-      card.append(copy, options);
-      trackerSkills.append(card);
+  let visibleSkillCount = 0;
+  grade.skills.forEach((skill) => {
+    const currentStatus = student.progress[skill.id] || "not started";
+    if (currentStatus === "mastered" && !showMasteredCheckbox.checked) return;
+    visibleSkillCount += 1;
+    const card = document.createElement("article");
+    card.className = "tracker-skill";
+    const main = document.createElement("div");
+    main.className = "tracker-skill-main";
+    const assessmentChoice = document.createElement("label");
+    assessmentChoice.className = "assessment-skill-choice";
+    const assessmentCheckbox = document.createElement("input");
+    assessmentCheckbox.type = "checkbox";
+    assessmentCheckbox.checked = assessmentSelection.has(skill.id);
+    assessmentCheckbox.dataset.assessmentSkillId = skill.id;
+    assessmentCheckbox.dataset.assessmentDisabled = String(
+      currentStatus === "mastered" || !studentStorageAvailable,
+    );
+    assessmentCheckbox.disabled =
+      assessmentBuilding || assessmentCheckbox.dataset.assessmentDisabled === "true";
+    assessmentCheckbox.setAttribute(
+      "aria-label",
+      `Include ${skill.code} ${skill.name} in the assessment`,
+    );
+    addText(assessmentChoice, "span", "", "Assess");
+    assessmentChoice.prepend(assessmentCheckbox);
+    const copy = document.createElement("div");
+    copy.className = "tracker-skill-copy";
+    addText(copy, "span", "tracker-skill-domain", `${grade.label} · ${skill.domain}`);
+    addText(copy, "strong", "tracker-skill-name", skill.name);
+    addText(copy, "span", "tracker-skill-code", skill.code);
+    appendStandardDetails(copy, skill);
+    main.append(assessmentChoice, copy);
+
+    const options = document.createElement("div");
+    options.className = "status-options";
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", `Progress for ${skill.code}`);
+    progressStatuses.forEach((status) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `status-choice ${status.className}`;
+      button.textContent = status.label;
+      button.dataset.skillId = skill.id;
+      button.dataset.status = status.value;
+      button.setAttribute("aria-pressed", String(status.value === currentStatus));
+      button.disabled = !studentStorageAvailable;
+      options.append(button);
     });
+    card.append(main, options);
+    trackerSkills.append(card);
   });
   if (!visibleSkillCount) {
     addText(
@@ -349,36 +326,54 @@ function renderTrackerSkills() {
       "All skills in this view are mastered. Turn on “Show mastered skills” to review them.",
     );
   }
+  updateSelectionCount();
 }
 
 function renderStudentTracker() {
-  renderStudentRoster();
-  renderAssessmentStudentOptions();
-  if (standardsDocument) renderSkills();
   const student = selectedStudent();
+  const currentStudentId = student ? student.id : null;
+  if (currentStudentId !== renderedStudentId) assessmentSelection.clear();
+  renderedStudentId = currentStudentId;
+  renderStudentRoster();
   const canShowTracker = Boolean(student && standardsDocument);
   trackerEmpty.hidden = canShowTracker;
   trackerContent.hidden = !canShowTracker;
-  if (!canShowTracker) return;
+  if (!canShowTracker) {
+    updateSelectionCount();
+    return;
+  }
 
   document.querySelector("#selected-student-name").textContent = student.name;
+  selectedStudentGradeSelect.value = standardsDocument.grades.some(
+    (grade) => grade.id === student.gradeId,
+  )
+    ? student.gradeId
+    : "";
   renderProgressOverview(student);
   renderTrackerSkills();
 }
 
-function populateTrackerGrades() {
-  trackerGradeSelect.replaceChildren();
-  const allOption = document.createElement("option");
-  allOption.value = "all";
-  allOption.textContent = "All grades";
-  trackerGradeSelect.append(allOption);
-  standardsDocument.grades.forEach((grade) => {
-    const option = document.createElement("option");
-    option.value = grade.id;
-    option.textContent = grade.label;
-    trackerGradeSelect.append(option);
+function populateStudentGradeSelects() {
+  [newStudentGradeSelect, selectedStudentGradeSelect].forEach((select) => {
+    select.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = select === newStudentGradeSelect
+      ? "Choose a grade"
+      : "Assign a grade";
+    select.append(placeholder);
   });
-  trackerGradeSelect.value = standardsDocument.grades[0].id;
+  standardsDocument.grades.forEach((grade) => {
+    [newStudentGradeSelect, selectedStudentGradeSelect].forEach((select) => {
+      const option = document.createElement("option");
+      option.value = grade.id;
+      option.textContent = grade.label;
+      select.append(option);
+    });
+  });
+  newStudentGradeSelect.disabled = !studentStorageAvailable;
+  selectedStudentGradeSelect.disabled = !studentStorageAvailable;
+  studentForm.querySelector('button[type="submit"]').disabled = !studentStorageAvailable;
 }
 
 studentForm.addEventListener("submit", (event) => {
@@ -389,15 +384,22 @@ studentForm.addEventListener("submit", (event) => {
     showRosterError("Enter a student name.");
     return;
   }
+  const gradeId = newStudentGradeSelect.value;
+  if (!standardsDocument?.grades.some((grade) => grade.id === gradeId)) {
+    showRosterError("Choose a grade / level for this student.");
+    newStudentGradeSelect.focus();
+    return;
+  }
   const id = window.crypto && typeof window.crypto.randomUUID === "function"
     ? window.crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const nextData = {
-    students: [...studentData.students, { id, name, progress: {} }],
+    students: [...studentData.students, { id, name, gradeId, progress: {} }],
     selectedStudentId: id,
   };
   if (saveStudentData(nextData)) {
     studentNameInput.value = "";
+    newStudentGradeSelect.value = "";
     renderStudentTracker();
   }
 });
@@ -409,19 +411,46 @@ studentRoster.addEventListener("click", (event) => {
   if (saveStudentData(nextData)) renderStudentTracker();
 });
 
-trackerGradeSelect.addEventListener("change", renderTrackerSkills);
-showMasteredCheckbox.addEventListener("change", renderTrackerSkills);
-assessmentStudentSelect.addEventListener("change", () => {
-  assessmentStudentId = assessmentStudentSelect.value || null;
-  assessmentStudentChoiceMade = true;
-  if (assessmentStudentId && studentData.selectedStudentId !== assessmentStudentId) {
-    const nextData = { ...studentData, selectedStudentId: assessmentStudentId };
-    if (saveStudentData(nextData)) {
-      renderStudentTracker();
-      return;
-    }
+selectedStudentGradeSelect.addEventListener("change", () => {
+  const student = selectedStudent();
+  if (!student || !studentStorageAvailable) return;
+  const gradeId = selectedStudentGradeSelect.value || null;
+  if (gradeId && !standardsDocument.grades.some((grade) => grade.id === gradeId)) {
+    showRosterError("Choose a valid grade / level for this student.");
+    return;
   }
-  renderSkills();
+  const nextStudent = { ...student, gradeId };
+  const nextData = {
+    ...studentData,
+    students: studentData.students.map((entry) =>
+      entry.id === student.id ? nextStudent : entry,
+    ),
+  };
+  if (!saveStudentData(nextData)) return;
+  assessmentSelection.clear();
+  rosterError.hidden = true;
+  errorMessage.hidden = true;
+  renderStudentTracker();
+});
+showMasteredCheckbox.addEventListener("change", () => {
+  renderTrackerSkills();
+  updateSelectionCount();
+});
+trackerSkills.addEventListener("change", (event) => {
+  const checkbox = event.target.closest("input[data-assessment-skill-id]");
+  if (!checkbox || checkbox.disabled) return;
+  if (checkbox.checked && assessmentSelection.size >= 8) {
+    checkbox.checked = false;
+    showSetupError("Choose no more than 8 skills for one check.");
+    return;
+  }
+  if (checkbox.checked) {
+    assessmentSelection.add(checkbox.dataset.assessmentSkillId);
+  } else {
+    assessmentSelection.delete(checkbox.dataset.assessmentSkillId);
+  }
+  errorMessage.hidden = true;
+  updateSelectionCount();
 });
 
 trackerSkills.addEventListener("click", (event) => {
@@ -443,9 +472,10 @@ trackerSkills.addEventListener("click", (event) => {
   };
   if (!saveStudentData(nextData)) return;
 
+  if (status.value === "mastered") assessmentSelection.delete(button.dataset.skillId);
   renderProgressOverview(nextStudent);
   renderTrackerSkills();
-  renderSkills();
+  updateSelectionCount();
 });
 
 function addPrintHeader(title, subtitle) {
@@ -474,6 +504,12 @@ document.querySelector("#print-student-report").addEventListener("click", () => 
     studentNameInput.focus();
     return;
   }
+  const grade = standardsDocument.grades.find((entry) => entry.id === student.gradeId);
+  if (!grade) {
+    showRosterError("Assign a grade / level before printing this student's progress report.");
+    selectedStudentGradeSelect.focus();
+    return;
+  }
   rosterError.hidden = true;
 
   printDocument.replaceChildren();
@@ -482,15 +518,12 @@ document.querySelector("#print-student-report").addEventListener("click", () => 
     ...status,
     count: skills.filter((skill) => skill.status === status.value).length,
   }));
-  const scope = trackerGradeSelect.value === "all"
-    ? "All grades"
-    : standardsDocument.grades.find((grade) => grade.id === trackerGradeSelect.value).label;
   const date = new Intl.DateTimeFormat(undefined, {
     year: "numeric",
     month: "long",
     day: "numeric",
   }).format(new Date());
-  addPrintHeader(`${student.name} · Skill progress`, `${scope} · ${date}`);
+  addPrintHeader(`${student.name} · Skill progress`, `${grade.label} · ${date}`);
 
   const overview = document.createElement("section");
   overview.className = "print-overview";
@@ -539,10 +572,10 @@ document.querySelector("#print-student-report").addEventListener("click", () => 
 function printAssessment() {
   const studentName =
     studentLabelInput.value.trim() ||
-    selectedAssessmentStudent()?.name ||
+    activeAssessmentStudentName ||
     "________________________";
   printDocument.replaceChildren();
-  addPrintHeader("Math skill check", `${currentGrade().label} · ${activeAssessment.length} questions`);
+  addPrintHeader("Math skill check", `${activeAssessmentGrade.label} · ${activeAssessment.length} questions`);
   addText(printDocument, "p", "print-student-name", `Student: ${studentName}`);
   activeAssessment.forEach((item, index) => {
     const question = document.createElement("article");
@@ -570,11 +603,11 @@ function showSetupError(message) {
 }
 
 function setBuilding(isBuilding) {
-  buildButton.disabled = isBuilding;
-  buildButton.setAttribute("aria-busy", String(isBuilding));
+  assessmentBuilding = isBuilding;
   buildButton.querySelector("span").textContent = isBuilding
     ? (aiMode.checked ? "Generating…" : "Building…")
     : (aiMode.checked ? "Generate AI check" : "Build sample check");
+  updateSelectionCount();
 }
 
 function sampleAssessment(skills) {
@@ -597,14 +630,14 @@ function sampleAssessment(skills) {
   }));
 }
 
-async function requestAssessment(skills) {
+async function requestAssessment(skills, grade) {
   let response;
   try {
     response = await fetch("/api/assessment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        gradeId: currentGrade().id,
+        gradeId: grade.id,
         standardIds: skills.map((skill) => skill.id),
       }),
     });
@@ -628,6 +661,7 @@ async function requestAssessment(skills) {
 }
 
 function renderAssessment(items) {
+  stopSpeechPlayback();
   const questionList = document.querySelector("#question-list");
   questionList.replaceChildren();
   items.forEach((item, index) => {
@@ -639,7 +673,23 @@ function renderAssessment(items) {
     addText(top, "span", "difficulty", `Question ${index + 1}`);
     card.append(top);
     addText(card, "h3", "question-skill", item.skillName);
-    addText(card, "p", "problem-prompt", item.prompt);
+    const promptRow = document.createElement("div");
+    promptRow.className = "problem-prompt-row";
+    addText(promptRow, "p", "problem-prompt", item.prompt);
+    const speakButton = document.createElement("button");
+    speakButton.type = "button";
+    speakButton.className = "speak-question-button";
+    speakButton.textContent = "🔊 Listen";
+    speakButton.setAttribute("aria-label", `Read question ${index + 1} aloud`);
+    const speechStatus = document.createElement("p");
+    speechStatus.className = "speech-status";
+    speechStatus.setAttribute("role", "status");
+    speechStatus.hidden = true;
+    speakButton.addEventListener("click", () =>
+      speakQuestion(speakButton, speechStatus, item.prompt, index + 1),
+    );
+    promptRow.append(speakButton);
+    card.append(promptRow, speechStatus);
     const answerLabel = document.createElement("label");
     answerLabel.className = "field answer-field";
     const answerInputId = `answer-${index}`;
@@ -659,8 +709,105 @@ function renderAssessment(items) {
   });
   document.querySelector("#assessment-title").textContent = "Show what you know";
   document.querySelector("#assessment-subtitle").textContent =
-    `${currentGrade().label} · ${items.length} questions · one per selected standard`;
+    `${activeAssessmentGrade.label} · ${items.length} questions · one per selected standard`;
 }
+
+function resetSpeechPlayback(playback, message = "") {
+  if (playback.audio) {
+    playback.audio.pause();
+    playback.audio.removeAttribute("src");
+    playback.audio.load();
+  }
+  if (playback.audioUrl) URL.revokeObjectURL(playback.audioUrl);
+  playback.button.disabled = false;
+  playback.button.textContent = "🔊 Listen";
+  playback.button.setAttribute("aria-label", playback.ariaLabel);
+  playback.status.textContent = message;
+  playback.status.hidden = !message;
+}
+
+function stopSpeechPlayback(message = "") {
+  const playback = activeSpeechPlayback;
+  if (!playback) return;
+  activeSpeechPlayback = null;
+  playback.controller.abort();
+  resetSpeechPlayback(playback, message);
+}
+
+function finishSpeechPlayback(playback, message = "") {
+  if (activeSpeechPlayback !== playback) return;
+  activeSpeechPlayback = null;
+  resetSpeechPlayback(playback, message);
+}
+
+async function speakQuestion(button, status, text, questionNumber) {
+  if (activeSpeechPlayback?.button === button) {
+    stopSpeechPlayback();
+    return;
+  }
+  stopSpeechPlayback();
+  const playback = {
+    button,
+    status,
+    ariaLabel: `Read question ${questionNumber} aloud`,
+    controller: new AbortController(),
+    audio: null,
+    audioUrl: null,
+  };
+  activeSpeechPlayback = playback;
+  button.textContent = "Cancel audio";
+  button.setAttribute("aria-label", `Cancel audio for question ${questionNumber}`);
+  status.hidden = true;
+
+  try {
+    const response = await fetch("/api/speech", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: playback.controller.signal,
+    });
+    if (!response.ok) {
+      let payload;
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error("The speech server returned an unreadable error response.");
+      }
+      throw new Error(payload.error || `Speech generation failed (HTTP ${response.status}).`);
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().startsWith("audio/")) {
+      throw new Error("ElevenLabs did not return a playable audio file.");
+    }
+    const audioBlob = await response.blob();
+    if (!audioBlob.size) throw new Error("ElevenLabs returned an empty audio file.");
+    if (activeSpeechPlayback !== playback) return;
+
+    playback.audioUrl = URL.createObjectURL(audioBlob);
+    playback.audio = new Audio(playback.audioUrl);
+    playback.audio.addEventListener("ended", () => finishSpeechPlayback(playback), { once: true });
+    playback.audio.addEventListener(
+      "error",
+      () => finishSpeechPlayback(playback, "Audio playback failed. Check this browser’s audio settings."),
+      { once: true },
+    );
+    button.textContent = "■ Stop";
+    button.setAttribute("aria-label", `Stop reading question ${questionNumber}`);
+    await playback.audio.play();
+  } catch (error) {
+    if (activeSpeechPlayback !== playback) return;
+    const message =
+      error instanceof Error && error.name === "TypeError"
+        ? "Could not reach the speech server. Check that server.py is running and try again."
+        : error instanceof Error
+          ? error.message
+          : "Could not generate or play the question audio.";
+    finishSpeechPlayback(playback, message);
+  }
+}
+
+window.addEventListener("pagehide", () => stopSpeechPlayback());
 
 setupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -669,16 +816,28 @@ setupForm.addEventListener("submit", async (event) => {
     showSetupError("Standards are still loading. Please wait a moment and try again.");
     return;
   }
+  const grade = currentGrade();
+  if (!grade) {
+    showSetupError("Choose one grade / level before building the check.");
+    return;
+  }
+  const student = selectedStudent();
+  if (!student) {
+    showSetupError("Select a student before choosing assessment skills.");
+    return;
+  }
   const skills = selectedSkills();
   if (skills.length < 1 || skills.length > 8) {
-    showSetupError("Select between 1 and 8 standards before building the check.");
+    showSetupError("Check between 1 and 8 eligible skills before building the check.");
     return;
   }
 
+  activeAssessmentGrade = grade;
+  activeAssessmentStudentName = student.name;
   setBuilding(true);
   try {
     activeAssessment = aiMode.checked
-      ? await requestAssessment(skills)
+      ? await requestAssessment(skills, grade)
       : sampleAssessment(skills);
     renderAssessment(activeAssessment);
     document.querySelector("#results").hidden = true;
@@ -692,11 +851,8 @@ setupForm.addEventListener("submit", async (event) => {
 });
 
 aiMode.addEventListener("change", () => {
-  buildButton.querySelector("span").textContent =
-    aiMode.checked ? "Generate AI check" : "Build sample check";
+  updateSelectionCount();
 });
-
-gradeSelect.addEventListener("change", renderSkills);
 
 function normalizeAnswer(value) {
   return value
@@ -754,31 +910,34 @@ function renderResults() {
     detailList.append(detail);
   });
 
-  const label = studentLabelInput.value.trim() || selectedAssessmentStudent()?.name;
+  const label = studentLabelInput.value.trim() || activeAssessmentStudentName;
   document.querySelector("#results-title").textContent = label
     ? `Results · ${label}`
     : "Skill check results";
   document.querySelector("#results-subtitle").textContent =
-    `${currentGrade().label} · ${responses.filter((entry) => entry.correct).length} of ${responses.length} answers matched the key`;
+    `${activeAssessmentGrade.label} · ${responses.filter((entry) => entry.correct).length} of ${responses.length} answers matched the key`;
   resultsSection.hidden = false;
   resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 assessmentForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  stopSpeechPlayback();
   renderResults();
 });
 
 document.querySelector("#edit-setup").addEventListener("click", () => {
+  stopSpeechPlayback();
   assessmentSection.hidden = true;
   resultsSection.hidden = true;
-  document.querySelector("#setup").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#students").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 document.querySelector("#new-check").addEventListener("click", () => {
+  stopSpeechPlayback();
   assessmentSection.hidden = true;
   resultsSection.hidden = true;
-  document.querySelector("#setup").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#students").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 async function loadStandards() {
@@ -786,15 +945,18 @@ async function loadStandards() {
     const response = await fetch("/standards.json");
     if (!response.ok) throw new Error(`Could not load standards (HTTP ${response.status}).`);
     standardsDocument = await response.json();
-    document.querySelector("#standards-notice").textContent =
+    standardsNotice.textContent =
       `${standardsDocument.framework}. ${standardsDocument.notice}`;
-    populateGrade();
-    populateTrackerGrades();
+    populateStudentGradeSelects();
     renderStudentTracker();
   } catch (error) {
-    skillList.replaceChildren();
-    addText(skillList, "p", "form-error", error.message);
-    showSetupError("The standards list could not be loaded. Restart server.py and refresh this page.");
+    trackerEmpty.textContent =
+      "The Kentucky standards could not be loaded. Restart server.py and refresh this page.";
+    trackerEmpty.hidden = false;
+    trackerContent.hidden = true;
+    standardsNotice.textContent = error.message;
+    showRosterError("The standards list could not be loaded, so student grades cannot be assigned.");
+    disableStudentControls();
   }
 }
 

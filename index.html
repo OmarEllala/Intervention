@@ -18,12 +18,11 @@
         <span>intervention<span class="brand-dot">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Main navigation">
-        <a href="#students">Student tracker</a>
-        <a href="#setup">Assessment setup</a>
+        <a href="#students">Student progress & checks</a>
         <a href="lesson.html">Lesson planner</a>
         <a href="#how-it-works">How it works</a>
       </nav>
-      <a class="top-cta" href="#students">Track student skills <span aria-hidden="true">↗</span></a>
+      <a class="top-cta" href="#students">Track skills & build checks <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -44,7 +43,7 @@
 
       <section class="tracker-section" id="students">
         <div class="section-heading">
-          <div><div class="eyebrow">STUDENT PROGRESS</div><h2>Track skills over time</h2></div>
+          <div><div class="eyebrow">STUDENT PROGRESS + ASSESSMENT</div><h2>Track progress. Choose assessment skills.</h2></div>
           <button class="reset-button report-print-button" id="print-student-report" type="button" title="Print the selected student's progress or save it as a PDF">Print student report</button>
         </div>
         <div class="tracker-card">
@@ -54,86 +53,65 @@
                 <span class="field-label">Add a student</span>
                 <span class="input-wrap"><input id="student-name" type="text" maxlength="80" placeholder="Student name" required></span>
               </label>
-              <button class="generate-button add-student-button" type="submit"><span>Add student</span><span class="button-arrow" aria-hidden="true">+</span></button>
+              <label class="field">
+                <span class="field-label">Grade / level</span>
+                <span class="select-wrap"><select id="new-student-grade" required disabled aria-label="Grade for new student"><option value="">Choose a grade</option></select><span aria-hidden="true">⌄</span></span>
+              </label>
+              <button class="generate-button add-student-button" type="submit" disabled><span>Add student</span><span class="button-arrow" aria-hidden="true">+</span></button>
             </form>
             <p class="form-error" id="roster-error" role="alert" hidden></p>
             <h3 class="roster-title">Your students</h3>
             <ul class="student-roster" id="student-roster" aria-label="Students"></ul>
-            <p class="tracker-privacy">Student names and skill statuses are stored only in this browser.</p>
+            <p class="tracker-privacy">Student names, grades, and skill statuses are stored only in this browser.</p>
           </aside>
           <div class="progress-pane">
-            <div class="tracker-empty" id="tracker-empty">Add a student, then choose a student to update their skill tracker.</div>
-            <div id="tracker-content" hidden>
+            <div class="tracker-empty" id="tracker-empty">Add and select a student to track progress and build a check from their skills.</div>
+            <form id="setup-form" class="tracker-content" hidden>
               <div class="tracker-heading">
-                <div><div class="eyebrow">SELECTED STUDENT</div><h3 id="selected-student-name"></h3></div>
+                <div class="selected-student-details">
+                  <div><div class="eyebrow">SELECTED STUDENT</div><h3 id="selected-student-name"></h3></div>
+                  <label class="field assigned-grade-field">
+                    <span class="field-label">Student grade / level</span>
+                    <span class="select-wrap"><select id="selected-student-grade" disabled aria-label="Assigned grade for selected student"><option value="">Assign a grade</option></select><span aria-hidden="true">⌄</span></span>
+                  </label>
+                </div>
                 <div class="progress-overview" id="progress-overview" aria-label="Skill status counts"></div>
               </div>
               <div class="tracker-controls">
-                <label class="field tracker-grade-field">
-                  <span class="field-label">Filter skills by grade</span>
-                  <span class="select-wrap"><select id="tracker-grade" aria-label="Filter skills by grade"></select><span aria-hidden="true">⌄</span></span>
-                </label>
+                <p class="field-hint tracker-grade-note">Skills and assessments use this student's assigned grade.</p>
                 <label class="show-mastered-control"><input id="show-mastered" type="checkbox"> Show mastered skills</label>
               </div>
+              <div class="assessment-selection-heading">
+                <div>
+                  <div class="eyebrow">ASSESSMENT SKILLS</div>
+                  <strong>Check 1–8 skills below</strong>
+                  <p class="field-hint" id="assessment-scope-note">Choose one grade, then select skills marked Not started or Needs work.</p>
+                </div>
+                <span class="selection-count" id="selection-count" aria-live="polite">0 selected</span>
+              </div>
               <div class="tracker-skills" id="tracker-skills"></div>
-            </div>
+              <div class="assessment-builder-controls">
+                <label class="ai-option">
+                  <input id="ai-mode" type="checkbox">
+                  <span class="ai-checkbox" aria-hidden="true">✦</span>
+                  <span class="ai-option-copy"><strong>Generate fresh questions with AI</strong><small>Optional. Built-in questions are available for some skills.</small></span>
+                  <span class="ai-pill">OPTIONAL</span>
+                </label>
+                <label class="field student-label">
+                  <span class="field-label">Printed name or class label <span class="optional">OPTIONAL · STAYS IN THIS BROWSER</span></span>
+                  <span class="input-wrap"><input id="student-label" type="text" maxlength="80" placeholder="e.g. Period 2 or Student 014"></span>
+                  <span class="field-hint">The selected student's name is used if this is blank.</span>
+                </label>
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+                <div class="options-row">
+                  <p class="privacy-note"><span aria-hidden="true">✦</span> AI receives the selected grade and skills only—not student names, progress status, or responses.</p>
+                  <button class="generate-button" id="build-button" type="submit"><span>Build sample check</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                </div>
+                <p class="standards-notice" id="standards-notice"></p>
+              </div>
+            </form>
           </div>
         </div>
-      </section>
-
-      <section class="builder-section" id="setup">
-        <div class="section-heading">
-          <div><div class="eyebrow">01 · TEACHER SETUP</div><h2>Choose what to check</h2></div>
-          <div class="step-indicator"><span>01</span><i></i><span class="muted-step">02</span></div>
-        </div>
-        <form class="builder-card" id="setup-form">
-          <div class="form-content">
-            <div class="field-grid assessment-config-grid">
-              <label class="field">
-                <span class="field-label">State standards</span>
-                <span class="select-wrap locked-select"><select id="state" aria-label="State standards"><option value="Kentucky" selected>Kentucky</option></select><span aria-hidden="true">⌄</span></span>
-                <span class="field-hint">This prototype is limited to Kentucky.</span>
-              </label>
-              <label class="field">
-                <span class="field-label">Grade / level</span>
-                <span class="select-wrap"><select id="grade" required aria-label="Grade level"></select><span aria-hidden="true">⌄</span></span>
-                <span class="field-hint" id="grade-note"></span>
-              </label>
-              <label class="field">
-                <span class="field-label">Filter by student</span>
-                <span class="select-wrap"><select id="assessment-student" aria-label="Filter assessment skills by student"><option value="">All standards (no student filter)</option></select><span aria-hidden="true">⌄</span></span>
-                <span class="field-hint">Choose a student to focus on skills not yet mastered.</span>
-              </label>
-            </div>
-            <p class="field-hint assessment-filter-note" id="assessment-filter-note"></p>
-
-            <div class="standards-heading">
-              <div><span class="field-label">Select standards to assess</span><p class="field-hint">Choose 1–8 skills. The assessment includes one question for each selected skill.</p></div>
-              <span class="selection-count" id="selection-count" aria-live="polite">0 selected</span>
-            </div>
-            <div class="skill-list" id="skill-list" aria-live="polite">
-              <p class="loading-note">Loading Kentucky standards…</p>
-            </div>
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-
-            <label class="ai-option">
-              <input id="ai-mode" type="checkbox">
-              <span class="ai-checkbox" aria-hidden="true">✦</span>
-              <span class="ai-option-copy"><strong>Generate fresh questions with AI</strong><small>Built-in questions cover selected targets; AI can create questions for any listed standard.</small></span>
-              <span class="ai-pill">OPTIONAL</span>
-            </label>
-            <label class="field student-label">
-              <span class="field-label">Printed name or class label <span class="optional">OPTIONAL · STAYS IN THIS BROWSER</span></span>
-              <span class="input-wrap"><input id="student-label" type="text" maxlength="80" placeholder="e.g. Period 2 or Student 014"></span>
-              <span class="field-hint">Used on the printed question sheet. The selected assessment student is used if this is blank.</span>
-            </label>
-            <div class="options-row">
-              <p class="privacy-note"><span aria-hidden="true">✦</span> AI receives the selected grade and standards only—not student names, progress status, or responses.</p>
-              <button class="generate-button" id="build-button" type="submit"><span>Build sample check</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-            </div>
-            <p class="standards-notice" id="standards-notice"></p>
-          </div>
-        </form>
       </section>
 
       <section class="assessment-section" id="assessment" aria-live="polite" hidden>
@@ -141,11 +119,12 @@
           <div><div class="eyebrow">02 · STUDENT CHECK</div><h2 id="assessment-title">Your skill check</h2><p id="assessment-subtitle"></p></div>
           <div class="assessment-actions">
             <button type="button" class="reset-button print-assessment-button" title="Print the generated student assessment or save it as a PDF">Print assessment</button>
-            <button type="button" class="reset-button" id="edit-setup">← Edit setup</button>
+            <button type="button" class="reset-button" id="edit-setup">← Change selected skills</button>
           </div>
         </div>
         <form id="assessment-form">
           <div class="problem-list" id="question-list"></div>
+          <p class="speech-privacy-note">Read aloud sends only the question text to ElevenLabs when you click Listen. Student names, answers, and progress are not included.</p>
           <div class="submit-row">
             <p class="field-hint">Answer each question, then submit to see the skill summary.</p>
             <div class="assessment-submit-actions">
@@ -169,7 +148,7 @@
       <section class="how-section" id="how-it-works">
         <div class="how-intro"><div class="eyebrow">A CLEARER NEXT STEP</div><h2>Evidence first.<br><span>Practice that fits.</span></h2><p>Choose the learning targets, let students show their thinking, then use the results as one piece of classroom evidence.</p></div>
         <div class="how-steps">
-          <article class="how-step"><span class="step-number">01</span><div class="how-icon violet">⌕</div><h3>Choose standards</h3><p>Select a Kentucky grade level and the skills you want to check.</p></article>
+          <article class="how-step"><span class="step-number">01</span><div class="how-icon violet">⌕</div><h3>Choose skills</h3><p>Assign a grade to a student, then check the skills you want to assess.</p></article>
           <article class="how-step"><span class="step-number">02</span><div class="how-icon yellow">✳</div><h3>Try the questions</h3><p>Use a sample assessment or generate original questions with your AI provider.</p></article>
           <article class="how-step"><span class="step-number">03</span><div class="how-icon mint">↗</div><h3>Plan what’s next</h3><p>See answers and practice suggestions grouped by standard.</p></article>
         </div>

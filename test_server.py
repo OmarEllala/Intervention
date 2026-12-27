@@ -4,10 +4,12 @@ import threading
 import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+from io import BytesIO
 from urllib.error import HTTPError
 from unittest.mock import patch
 
 from server import (
+    AIConfigurationError,
     AIProviderError,
     BeamHandler,
     InvalidRequest,
@@ -17,10 +19,12 @@ from server import (
     generate_assessment,
     generate_lesson_chat,
     generate_lesson_plan,
+    generate_speech,
     STANDARDS,
     validate_lesson_chat_request,
     validate_lesson_request,
     validate_request,
+    validate_speech_request,
 )
 
 
@@ -81,6 +85,90 @@ def valid_lesson_chat_payload():
             {"role": "user", "content": "How can I make guided practice more visual?"},
         ],
     }
+
+
+class SpeechTests(unittest.TestCase):
+    def test_validates_nonempty_bounded_question_text(self):
+        self.assertEqual(validate_speech_request({"text": "  What is 2 + 2?  "}), "What is 2 + 2?")
+
+        for payload in ({}, {"text": " "}, {"text": "x" * 2_001}, {"text": 4}):
+            with self.subTest(payload=payload):
+                with self.assertRaises(InvalidRequest):
+                    validate_speech_request(payload)
+
+    def test_sends_question_to_configured_elevenlabs_voice(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self, _limit):
+                return b"fake-mp3-audio"
+
+        with patch.dict(
+            os.environ,
+            {
+                "ELEVENLABS_API_KEY": "sk_test-key",
+                "ELEVENLABS_VOICE_ID": "voice_123",
+                "ELEVENLABS_MODEL_ID": "eleven_multilingual_v2",
+            },
+            clear=False,
+        ):
+            with patch("server.urlopen", return_value=FakeResponse()) as mock_urlopen:
+                audio = generate_speech("What is 2 + 2?")
+
+        self.assertEqual(audio, b"fake-mp3-audio")
+        request = mock_urlopen.call_args.args[0]
+        self.assertEqual(
+            request.full_url,
+            "https://api.elevenlabs.io/v1/text-to-speech/voice_123?output_format=mp3_44100_128",
+        )
+        self.assertEqual(request.get_header("Xi-api-key"), "sk_test-key")
+        self.assertEqual(
+            json.loads(request.data.decode("utf-8")),
+            {"text": "What is 2 + 2?", "model_id": "eleven_multilingual_v2"},
+        )
+
+    def test_requires_server_side_elevenlabs_key(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(AIConfigurationError, "not configured"):
+                generate_speech("A question")
+
+    def test_rejects_key_id_instead_of_elevenlabs_api_key(self):
+        with patch.dict(
+            os.environ,
+            {"ELEVENLABS_API_KEY": "key-id-value", "ELEVENLABS_VOICE_ID": "voice_123"},
+            clear=True,
+        ):
+            with patch("server.urlopen") as mock_urlopen:
+                with self.assertRaisesRegex(AIConfigurationError, "not the key ID"):
+                    generate_speech("A question")
+
+        mock_urlopen.assert_not_called()
+
+    def test_includes_elevenlabs_validation_detail_for_bad_requests(self):
+        error = HTTPError(
+            "https://api.elevenlabs.io/v1/text-to-speech/voice_123",
+            400,
+            "bad request",
+            {},
+            BytesIO(
+                b'{"detail":{"status":"invalid_model_id","message":"The selected voice is not compatible with this model."}}'
+            ),
+        )
+        with patch.dict(
+            os.environ,
+            {"ELEVENLABS_API_KEY": "sk_test-key", "ELEVENLABS_VOICE_ID": "voice_123"},
+            clear=False,
+        ):
+            with patch("server.urlopen", side_effect=error):
+                with self.assertRaisesRegex(
+                    AIProviderError,
+                    "The selected voice is not compatible with this model",
+                ):
+                    generate_speech("A question")
 
 
 class StandardsCoverageTests(unittest.TestCase):
@@ -556,6 +644,35 @@ class LessonChatEndpointTests(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual(payload, {"reply": "Try using counters."})
         generate.assert_called_once()
+
+
+class SpeechEndpointTests(unittest.TestCase):
+    def test_speech_endpoint_returns_audio_bytes(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), BeamHandler)
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            with patch("server.generate_speech", return_value=b"fake-mp3-audio") as generate:
+                connection = HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+                connection.request(
+                    "POST",
+                    "/api/speech",
+                    body=json.dumps({"text": "What is 2 + 2?"}),
+                    headers={"Content-Type": "application/json"},
+                )
+                response = connection.getresponse()
+                audio = response.read()
+                content_type = response.getheader("Content-Type")
+                connection.close()
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
+
+        self.assertEqual(response.status, 200)
+        self.assertEqual(content_type, "audio/mpeg")
+        self.assertEqual(audio, b"fake-mp3-audio")
+        generate.assert_called_once_with("What is 2 + 2?")
 
 
 if __name__ == "__main__":

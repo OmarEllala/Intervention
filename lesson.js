@@ -55,6 +55,11 @@ function readStudentData() {
       typeof student.id === "string" &&
       typeof student.name === "string" &&
       student.name.trim().length > 0 &&
+      (student.gradeId === undefined ||
+        student.gradeId === null ||
+        (typeof student.gradeId === "string" &&
+          student.gradeId.length > 0 &&
+          student.gradeId.length <= 20)) &&
       student.progress &&
       typeof student.progress === "object" &&
       !Array.isArray(student.progress) &&
@@ -121,16 +126,25 @@ function renderEligibleSkills() {
     return;
   }
 
-  eligibleSkills = standardsDocument.grades.flatMap((grade) =>
-    grade.skills
-      .map((skill) => ({
-        ...skill,
-        gradeId: grade.id,
-        gradeLabel: grade.label,
-        status: student.progress[skill.id] || "not started",
-      }))
-      .filter((skill) => eligibleStatuses.has(skill.status)),
-  );
+  const grade = standardsDocument.grades.find((entry) => entry.id === student.gradeId);
+  if (!grade) {
+    skillSelect.disabled = true;
+    setEmptyMessage(
+      `${student.name} needs an assigned grade before lesson skills can be shown.`,
+      true,
+    );
+    renderSkillContext();
+    return;
+  }
+
+  eligibleSkills = grade.skills
+    .map((skill) => ({
+      ...skill,
+      gradeId: grade.id,
+      gradeLabel: grade.label,
+      status: student.progress[skill.id] || "not started",
+    }))
+    .filter((skill) => eligibleStatuses.has(skill.status));
 
   if (!eligibleSkills.length) {
     skillSelect.disabled = true;
@@ -442,5 +456,22 @@ async function loadLessonPlanner() {
     setEmptyMessage(error.message, false);
   }
 }
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== studentStorageKey && event.key !== null) return;
+  try {
+    studentData = readStudentData();
+    renderStudents();
+    lessonResult.hidden = true;
+    lessonChat.hidden = true;
+    currentLessonPlan = null;
+    resetLessonChat();
+  } catch (error) {
+    studentSelect.disabled = true;
+    skillSelect.disabled = true;
+    generateButton.disabled = true;
+    setEmptyMessage(error.message, false);
+  }
+});
 
 loadLessonPlanner();

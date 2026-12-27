@@ -13,6 +13,8 @@ MAX_REQUEST_BYTES = 16_000
 MAX_LESSON_CHAT_REQUEST_BYTES = 32_000
 MAX_LESSON_CHAT_MESSAGES = 9
 MAX_LESSON_CHAT_MESSAGE_CHARS = 1_200
+MAX_SPEECH_TEXT_CHARS = 2_000
+MAX_SPEECH_AUDIO_BYTES = 10 * 1024 * 1024
 STANDARDS = json.loads((ROOT / "standards.json").read_text(encoding="utf-8"))
 GRADES = {grade["id"]: grade for grade in STANDARDS["grades"]}
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
@@ -66,6 +68,18 @@ def validate_request(data):
         "grade": GRADES[grade_id],
         "skills": [skills_by_id[standard_id] for standard_id in standard_ids],
     }
+
+
+def validate_speech_request(data):
+    if not isinstance(data, dict):
+        raise InvalidRequest("Speech request body must be a JSON object.")
+
+    text = data.get("text")
+    if not isinstance(text, str) or not text.strip() or len(text) > MAX_SPEECH_TEXT_CHARS:
+        raise InvalidRequest(
+            f"Choose a question with between 1 and {MAX_SPEECH_TEXT_CHARS} characters."
+        )
+    return text.strip()
 
 
 def validate_lesson_request(data):
@@ -311,6 +325,118 @@ def request_ai_completion(messages):
     return provider_response
 
 
+def elevenlabs_error_detail(error):
+    try:
+        response_body = error.read(4_096)
+    except OSError:
+        response_body = b""
+    finally:
+        error.close()
+
+    try:
+        payload = json.loads(response_body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+
+    detail = payload.get("detail")
+    messages = []
+    if isinstance(detail, dict):
+        message = detail.get("message") or detail.get("msg")
+        if isinstance(message, str) and message.strip():
+            messages.append(message)
+        elif isinstance(detail.get("status"), str):
+            messages.append(detail["status"])
+    elif isinstance(detail, list):
+        for issue in detail[:3]:
+            if (
+                isinstance(issue, dict)
+                and isinstance(issue.get("msg"), str)
+                and issue["msg"].strip()
+            ):
+                messages.append(issue["msg"])
+    elif isinstance(detail, str):
+        if detail.strip():
+            messages.append(detail)
+    if not any(message.strip() for message in messages):
+        for key in ("message", "error"):
+            message = payload.get(key)
+            if isinstance(message, str) and message.strip():
+                messages.append(message)
+                break
+
+    return " ".join(message.strip() for message in messages if message.strip())[:400]
+
+
+def generate_speech(text):
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise AIConfigurationError(
+            "ElevenLabs speech is not configured. Set ELEVENLABS_API_KEY on the server and restart it."
+        )
+    if not api_key.startswith("sk_"):
+        raise AIConfigurationError(
+            "ELEVENLABS_API_KEY must be the ElevenLabs API key beginning with 'sk_', not the key ID. "
+            "Create or rotate an API key in ElevenLabs, then restart the server."
+        )
+
+    voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+    if (
+        not voice_id
+        or len(voice_id) > 128
+        or not voice_id.isascii()
+        or not all(character.isalnum() or character in "-_" for character in voice_id)
+    ):
+        raise AIConfigurationError(
+            "Set ELEVENLABS_VOICE_ID to a valid voice ID on the server and restart it."
+        )
+
+    model_id = os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2").strip()
+    if not model_id or len(model_id) > 100:
+        raise AIConfigurationError("ELEVENLABS_MODEL_ID must be a valid text-to-speech model.")
+
+    request_body = json.dumps(
+        {"text": text, "model_id": model_id}
+    ).encode("utf-8")
+    request = Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+        data=request_body,
+        headers={
+            "Accept": "audio/mpeg",
+            "Content-Type": "application/json",
+            "xi-api-key": api_key,
+        },
+        method="POST",
+    )
+
+    try:
+        with urlopen(request, timeout=60) as response:
+            audio = response.read(MAX_SPEECH_AUDIO_BYTES + 1)
+    except HTTPError as exc:
+        provider_detail = elevenlabs_error_detail(exc)
+        if exc.code == HTTPStatus.TOO_MANY_REQUESTS:
+            message = "ElevenLabs rate-limited the request. Check your plan or try again later."
+        elif exc.code in (HTTPStatus.UNAUTHORIZED, HTTPStatus.FORBIDDEN):
+            message = "ElevenLabs rejected the API key. Check the server’s key configuration."
+        elif exc.code == HTTPStatus.NOT_FOUND:
+            message = "ElevenLabs could not find the configured voice or model. Check the server settings."
+        elif exc.code in (HTTPStatus.BAD_REQUEST, HTTPStatus.UNPROCESSABLE_ENTITY) and provider_detail:
+            message = (
+                f"ElevenLabs rejected the request (HTTP {exc.code}): {provider_detail} "
+                "Check the voice, model, and output format settings."
+            )
+        else:
+            message = f"ElevenLabs could not generate speech (HTTP {exc.code}). Check the voice and model settings."
+        raise AIProviderError(message) from exc
+    except (URLError, TimeoutError) as exc:
+        raise AIProviderError("Could not connect to ElevenLabs. Check the server’s network settings.") from exc
+
+    if not audio or len(audio) > MAX_SPEECH_AUDIO_BYTES:
+        raise AIProviderError("ElevenLabs returned empty or oversized audio. Try again.")
+    return audio
+
+
 def generate_assessment(request_data):
     context = {
         "state": STANDARDS["state"],
@@ -546,7 +672,12 @@ class BeamHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         api_path = urlparse(self.path).path
-        if api_path not in ("/api/assessment", "/api/lesson-plan", "/api/lesson-chat"):
+        if api_path not in (
+            "/api/assessment",
+            "/api/lesson-plan",
+            "/api/lesson-chat",
+            "/api/speech",
+        ):
             self.send_error(HTTPStatus.NOT_FOUND)
             return
 
@@ -570,6 +701,8 @@ class BeamHandler(SimpleHTTPRequestHandler):
             elif api_path == "/api/lesson-plan":
                 validated = validate_lesson_request(payload)
                 result = {"lessonPlan": generate_lesson_plan(validated)}
+            elif api_path == "/api/speech":
+                result = generate_speech(validate_speech_request(payload))
             else:
                 validated = validate_lesson_chat_request(payload)
                 result = {"reply": generate_lesson_chat(validated)}
@@ -586,6 +719,9 @@ class BeamHandler(SimpleHTTPRequestHandler):
             self.send_json(HTTPStatus.BAD_GATEWAY, {"error": str(exc)})
             return
 
+        if api_path == "/api/speech":
+            self.send_audio(result)
+            return
         self.send_json(HTTPStatus.OK, result)
 
     def send_json(self, status, body):
@@ -596,6 +732,14 @@ class BeamHandler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(encoded)
+
+    def send_audio(self, audio):
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "audio/mpeg")
+        self.send_header("Content-Length", str(len(audio)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(audio)
 
 
 def main():
