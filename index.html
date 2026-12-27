@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta name="description" content="Create a Kentucky mathematics standards check and review student responses by skill.">
+    <title>Intervention — Kentucky math skill check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Intervention home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>intervention<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#students">Student tracker</a>
+        <a href="#setup">Assessment setup</a>
+        <a href="lesson.html">Lesson planner</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <a class="top-cta" href="#students">Track student skills <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-spark">✳</span> KENTUCKY MATH SKILL CHECK</div>
+          <h1>See what students<br>know—and <span>what’s next.</span></h1>
+          <p>Build a short check around Kentucky mathematics standards. Review each response by skill and get a practical next step for instruction.</p>
+          <div class="hero-proof"><span class="proof-mark" aria-hidden="true">KY</span><span>Teacher-guided evidence, not a student diagnosis</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="art-card card-note"><span class="note-icon">◎</span><strong>One skill at a time</strong><small>Questions tied to a target</small></div>
+          <div class="art-card card-equation"><span class="equation-label">SKILL CHECK</span><strong>Explain your thinking</strong><span class="equation-answer">Evidence → next steps <b>✓</b></span></div>
+          <div class="art-star">✳</div><div class="art-scribble">progress, made visible <span>↘</span></div>
+        </div>
+      </section>
+
+      <section class="tracker-section" id="students">
+        <div class="section-heading">
+          <div><div class="eyebrow">STUDENT PROGRESS</div><h2>Track skills over time</h2></div>
+          <button class="reset-button report-print-button" id="print-student-report" type="button" title="Print the selected student's progress or save it as a PDF">Print student report</button>
+        </div>
+        <div class="tracker-card">
+          <aside class="roster-pane">
+            <form id="student-form" class="student-form">
+              <label class="field" for="student-name">
+                <span class="field-label">Add a student</span>
+                <span class="input-wrap"><input id="student-name" type="text" maxlength="80" placeholder="Student name" required></span>
+              </label>
+              <button class="generate-button add-student-button" type="submit"><span>Add student</span><span class="button-arrow" aria-hidden="true">+</span></button>
+            </form>
+            <p class="form-error" id="roster-error" role="alert" hidden></p>
+            <h3 class="roster-title">Your students</h3>
+            <ul class="student-roster" id="student-roster" aria-label="Students"></ul>
+            <p class="tracker-privacy">Student names and skill statuses are stored only in this browser.</p>
+          </aside>
+          <div class="progress-pane">
+            <div class="tracker-empty" id="tracker-empty">Add a student, then choose a student to update their skill tracker.</div>
+            <div id="tracker-content" hidden>
+              <div class="tracker-heading">
+                <div><div class="eyebrow">SELECTED STUDENT</div><h3 id="selected-student-name"></h3></div>
+                <div class="progress-overview" id="progress-overview" aria-label="Skill status counts"></div>
+              </div>
+              <div class="tracker-controls">
+                <label class="field tracker-grade-field">
+                  <span class="field-label">Filter skills by grade</span>
+                  <span class="select-wrap"><select id="tracker-grade" aria-label="Filter skills by grade"></select><span aria-hidden="true">⌄</span></span>
+                </label>
+                <label class="show-mastered-control"><input id="show-mastered" type="checkbox"> Show mastered skills</label>
+              </div>
+              <div class="tracker-skills" id="tracker-skills"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="builder-section" id="setup">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 · TEACHER SETUP</div><h2>Choose what to check</h2></div>
+          <div class="step-indicator"><span>01</span><i></i><span class="muted-step">02</span></div>
+        </div>
+        <form class="builder-card" id="setup-form">
+          <div class="form-content">
+            <div class="field-grid assessment-config-grid">
+              <label class="field">
+                <span class="field-label">State standards</span>
+                <span class="select-wrap locked-select"><select id="state" aria-label="State standards"><option value="Kentucky" selected>Kentucky</option></select><span aria-hidden="true">⌄</span></span>
+                <span class="field-hint">This prototype is limited to Kentucky.</span>
+              </label>
+              <label class="field">
+                <span class="field-label">Grade / level</span>
+                <span class="select-wrap"><select id="grade" required aria-label="Grade level"></select><span aria-hidden="true">⌄</span></span>
+                <span class="field-hint" id="grade-note"></span>
+              </label>
+              <label class="field">
+                <span class="field-label">Filter by student</span>
+                <span class="select-wrap"><select id="assessment-student" aria-label="Filter assessment skills by student"><option value="">All standards (no student filter)</option></select><span aria-hidden="true">⌄</span></span>
+                <span class="field-hint">Choose a student to focus on skills not yet mastered.</span>
+              </label>
+            </div>
+            <p class="field-hint assessment-filter-note" id="assessment-filter-note"></p>
+
+            <div class="standards-heading">
+              <div><span class="field-label">Select standards to assess</span><p class="field-hint">Choose 1–8 skills. The assessment includes one question for each selected skill.</p></div>
+              <span class="selection-count" id="selection-count" aria-live="polite">0 selected</span>
+            </div>
+            <div class="skill-list" id="skill-list" aria-live="polite">
+              <p class="loading-note">Loading Kentucky standards…</p>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <label class="ai-option">
+              <input id="ai-mode" type="checkbox">
+              <span class="ai-checkbox" aria-hidden="true">✦</span>
+              <span class="ai-option-copy"><strong>Generate fresh questions with AI</strong><small>Built-in questions cover selected targets; AI can create questions for any listed standard.</small></span>
+              <span class="ai-pill">OPTIONAL</span>
+            </label>
+            <label class="field student-label">
+              <span class="field-label">Printed name or class label <span class="optional">OPTIONAL · STAYS IN THIS BROWSER</span></span>
+              <span class="input-wrap"><input id="student-label" type="text" maxlength="80" placeholder="e.g. Period 2 or Student 014"></span>
+              <span class="field-hint">Used on the printed question sheet. The selected assessment student is used if this is blank.</span>
+            </label>
+            <div class="options-row">
+              <p class="privacy-note"><span aria-hidden="true">✦</span> AI receives the selected grade and standards only—not student names, progress status, or responses.</p>
+              <button class="generate-button" id="build-button" type="submit"><span>Build sample check</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <p class="standards-notice" id="standards-notice"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="assessment-section" id="assessment" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div><div class="eyebrow">02 · STUDENT CHECK</div><h2 id="assessment-title">Your skill check</h2><p id="assessment-subtitle"></p></div>
+          <div class="assessment-actions">
+            <button type="button" class="reset-button print-assessment-button" title="Print the generated student assessment or save it as a PDF">Print assessment</button>
+            <button type="button" class="reset-button" id="edit-setup">← Edit setup</button>
+          </div>
+        </div>
+        <form id="assessment-form">
+          <div class="problem-list" id="question-list"></div>
+          <div class="submit-row">
+            <p class="field-hint">Answer each question, then submit to see the skill summary.</p>
+            <div class="assessment-submit-actions">
+              <button type="button" class="reset-button print-assessment-button">Print assessment</button>
+              <button class="generate-button" type="submit"><span>Submit answers</span><span class="button-arrow" aria-hidden="true">✓</span></button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-section" id="results" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div><div class="eyebrow">TEACHER REVIEW</div><h2 id="results-title">Skill check results</h2><p id="results-subtitle"></p></div>
+          <button type="button" class="reset-button" id="new-check">Create another check ↗</button>
+        </div>
+        <p class="results-caveat">This is a quick instructional signal from one question per selected standard—not a formal evaluation or diagnosis. Review student work and use your professional judgment.</p>
+        <div class="summary-grid" id="summary-grid"></div>
+        <div class="result-details" id="result-details"></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro"><div class="eyebrow">A CLEARER NEXT STEP</div><h2>Evidence first.<br><span>Practice that fits.</span></h2><p>Choose the learning targets, let students show their thinking, then use the results as one piece of classroom evidence.</p></div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-number">01</span><div class="how-icon violet">⌕</div><h3>Choose standards</h3><p>Select a Kentucky grade level and the skills you want to check.</p></article>
+          <article class="how-step"><span class="step-number">02</span><div class="how-icon yellow">✳</div><h3>Try the questions</h3><p>Use a sample assessment or generate original questions with your AI provider.</p></article>
+          <article class="how-step"><span class="step-number">03</span><div class="how-icon mint">↗</div><h3>Plan what’s next</h3><p>See answers and practice suggestions grouped by standard.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">I</span><span>intervention<span class="brand-dot">.</span></span></a><span>Kentucky math standards · prototype</span><span>Teacher judgment stays central.</span></footer>
+    <section id="print-document" aria-label="Printable document" hidden></section>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2388 @@
+{
+  "state": "Kentucky",
+  "framework": "Kentucky Academic Standards for Mathematics (2019)",
+  "notice": "K?8 includes all 231 grade-level standards and their statements from the supplied 2019 Kentucky Academic Standards for Mathematics. High school remains a representative subset organized by conceptual category. Built-in sample questions are available for selected targets; enable AI generation for other targets.",
+  "grades": [
+    {
+      "id": "K",
+      "label": "Kindergarten",
+      "skills": [
+        {
+          "id": "K.CC.1",
+          "code": "KY.K.CC.1",
+          "domain": "Counting and Cardinality",
+          "name": "Count to 100 by ones and by tens",
+          "statement": "Count to 100 by ones and by tens. Count backwards from 30 by ones.",
+          "sourcePage": 17,
+          "practice": "Use a worked example aligned to KY.K.CC.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.CC.2",
+          "code": "KY.K.CC.2",
+          "domain": "Counting and Cardinality",
+          "name": "Count forward beginning from a given number within the known sequence within 100 (instead of having to begin at 1)",
+          "statement": "Count forward beginning from a given number within the known sequence within 100 (instead of having to begin at 1).",
+          "sourcePage": 17,
+          "practice": "Use a worked example aligned to KY.K.CC.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.CC.3",
+          "code": "KY.K.CC.3",
+          "domain": "Counting and Cardinality",
+          "name": "Represent numbers",
+          "statement": "Represent numbers. a. Write numbers from 0 to 20. b. Represent a number of objects with a written numeral 0-20 (with 0 representing a count of no objects).",
+          "sourcePage": 17,
+          "practice": "Use a worked example aligned to KY.K.CC.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.CC.4",
+          "code": "KY.K.CC.4",
+          "domain": "Counting and Cardinality",
+          "name": "Understand the relationship between numbers and quantities; connect counting to cardinality",
+          "statement": "Understand the relationship between numbers and quantities; connect counting to cardinality. a. When counting objects, say the number names in the standard order, pairing each object with one and only one number name and each number name with one and only one object. b. Understand that the last number name said tells the number of objects counted. The number of objects is the same regardless of their arrangement or the order in which they were counted. c. Understand that each successive number name refers to a quantity that is one larger.",
+          "sourcePage": 18,
+          "practice": "Use a worked example aligned to KY.K.CC.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.CC.5",
+          "code": "KY.K.CC.5",
+          "domain": "Counting and Cardinality",
+          "name": "Given a number from 1-20, count out that many objects",
+          "statement": "Given a number from 1-20, count out that many objects. a. Count to answer “how many?” questions with as many as 20 things arranged in a line, a rectangular array, or a circle. b. Count to answer “how many?” questions with as many as 10 things in a scattered configuration.",
+          "sourcePage": 18,
+          "practice": "Practice counting small groups one object at a time, then count on from the larger group.",
+          "sample": {
+            "prompt": "There are 6 red blocks and 2 blue blocks. How many blocks are there altogether?",
+            "answer": "8",
+            "steps": [
+              "Count the red blocks: 6.",
+              "Count on 2 more: 7, 8."
+            ]
+          }
+        },
+        {
+          "id": "K.CC.6",
+          "code": "KY.K.CC.6",
+          "domain": "Counting and Cardinality",
+          "name": "Identify whether the number of objects in one group is greater than, less than, or equal to the number of objects in another group",
+          "statement": "Identify whether the number of objects in one group is greater than, less than, or equal to the number of objects in another group.",
+          "sourcePage": 20,
+          "practice": "Use a worked example aligned to KY.K.CC.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.CC.7",
+          "code": "KY.K.CC.7",
+          "domain": "Counting and Cardinality",
+          "name": "Compare two numbers between 1 and 10 presented as written numerals",
+          "statement": "Compare two numbers between 1 and 10 presented as written numerals.",
+          "sourcePage": 20,
+          "practice": "Use a worked example aligned to KY.K.CC.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.OA.1",
+          "code": "KY.K.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Represent addition and subtraction with objects, fingers, mental images, drawings, sounds, acting out situations, verbal explanations, expressions, or equations",
+          "statement": "Represent addition and subtraction with objects, fingers, mental images, drawings, sounds, acting out situations, verbal explanations, expressions, or equations.",
+          "sourcePage": 21,
+          "practice": "Use a worked example aligned to KY.K.OA.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.OA.2",
+          "code": "KY.K.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Solve addition and subtraction word problems and add and subtract within 10 by using objects or drawings to represent the problem",
+          "statement": "Solve addition and subtraction word problems and add and subtract within 10 by using objects or drawings to represent the problem.",
+          "sourcePage": 21,
+          "practice": "Use a worked example aligned to KY.K.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.OA.3",
+          "code": "KY.K.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Decompose numbers less than or equal to 10",
+          "statement": "Decompose numbers less than or equal to 10. a. Decompose numbers into two groups in more than one way by using objects or drawings and record each decomposition by a drawing or equation. b. Use objects or drawings to demonstrate equality as the balancing of quantities.",
+          "sourcePage": 21,
+          "practice": "Use a worked example aligned to KY.K.OA.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.OA.4",
+          "code": "KY.K.OA.4",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "For any number from 1 to 9, find the number that makes 10 when added to the given number by using objects or drawings and record the answer with a drawing or equation",
+          "statement": "For any number from 1 to 9, find the number that makes 10 when added to the given number by using objects or drawings and record the answer with a drawing or equation.",
+          "sourcePage": 22,
+          "practice": "Use counters or a five-frame to find number pairs that make 5.",
+          "sample": {
+            "prompt": "A ten-frame has 3 counters. How many more counters are needed to make 10?",
+            "answer": "7",
+            "steps": [
+              "Start with 3 counters.",
+              "Count on from 3 to 10: 4, 5, 6, 7, 8, 9, 10. That is 7 more."
+            ]
+          }
+        },
+        {
+          "id": "K.OA.5",
+          "code": "KY.K.OA.5",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Fluently add and subtract within 5",
+          "statement": "Fluently add and subtract within 5.",
+          "sourcePage": 22,
+          "practice": "Use a worked example aligned to KY.K.OA.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.NBT.1",
+          "code": "KY.K.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Compose and decompose numbers from 11 to 19 using quantities (numbers with units) of ten ones and some further ones",
+          "statement": "Compose and decompose numbers from 11 to 19 using quantities (numbers with units) of ten ones and some further ones. Understand that these numbers are composed of ten ones and one, two, three, four, five, six, seven, eight, or nine ones.",
+          "sourcePage": 23,
+          "practice": "Use a worked example aligned to KY.K.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.MD.1",
+          "code": "KY.K.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Describe measurable attributes (length, height, weight, width, depth) of an object or a set of objects using appropriate vocabulary",
+          "statement": "Describe measurable attributes (length, height, weight, width, depth) of an object or a set of objects using appropriate vocabulary.",
+          "sourcePage": 24,
+          "practice": "Use a worked example aligned to KY.K.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.MD.2",
+          "code": "KY.K.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Directly compare two objects with a measurable attribute in common, to see which object has “more of”/ “less of” the attribute and describe the difference",
+          "statement": "Directly compare two objects with a measurable attribute in common, to see which object has “more of”/ “less of” the attribute and describe the difference.",
+          "sourcePage": 24,
+          "practice": "Use a worked example aligned to KY.K.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.MD.3",
+          "code": "KY.K.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Classify and sort objects or people by attributes",
+          "statement": "Classify and sort objects or people by attributes. Limit objects or people in each category to be less than or equal to 10.",
+          "sourcePage": 25,
+          "practice": "Use a worked example aligned to KY.K.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.MD.4",
+          "code": "KY.K.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Recognize and identify coins by name (penny, nickel, dime, quarter)",
+          "statement": "Recognize and identify coins by name (penny, nickel, dime, quarter).",
+          "sourcePage": 26,
+          "practice": "Use a worked example aligned to KY.K.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.1",
+          "code": "KY.K.G.1",
+          "domain": "Geometry",
+          "name": "Name and describe shapes in the environment",
+          "statement": "Name and describe shapes in the environment. a. Describe objects in the environment using names of shapes. b. Describe the relative positions of these objects using terms above, below, in front of, behind and next to.",
+          "sourcePage": 27,
+          "practice": "Use a worked example aligned to KY.K.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.2",
+          "code": "KY.K.G.2",
+          "domain": "Geometry",
+          "name": "Correctly name shapes regardless of orientations or overall size",
+          "statement": "Correctly name shapes regardless of orientations or overall size.",
+          "sourcePage": 27,
+          "practice": "Use a worked example aligned to KY.K.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.3",
+          "code": "KY.K.G.3",
+          "domain": "Geometry",
+          "name": "Identify shapes as two-dimensional or three-dimensional",
+          "statement": "Identify shapes as two-dimensional or three-dimensional.",
+          "sourcePage": 27,
+          "practice": "Use a worked example aligned to KY.K.G.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.4",
+          "code": "KY.K.G.4",
+          "domain": "Geometry",
+          "name": "Describe the similarities, differences and attributes of two and three dimensional shapes using different sizes and orientations",
+          "statement": "Describe the similarities, differences and attributes of two and three dimensional shapes using different sizes and orientations.",
+          "sourcePage": 28,
+          "practice": "Use a worked example aligned to KY.K.G.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.5",
+          "code": "KY.K.G.5",
+          "domain": "Geometry",
+          "name": "Model shapes in the world by building figures from components and drawing shapes",
+          "statement": "Model shapes in the world by building figures from components and drawing shapes.",
+          "sourcePage": 28,
+          "practice": "Use a worked example aligned to KY.K.G.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "K.G.6",
+          "code": "KY.K.G.6",
+          "domain": "Geometry",
+          "name": "Compose simple shapes to form larger shapes",
+          "statement": "Compose simple shapes to form larger shapes.",
+          "sourcePage": 28,
+          "practice": "Use a worked example aligned to KY.K.G.6, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "Grade 1",
+      "skills": [
+        {
+          "id": "1.OA.1",
+          "code": "KY.1.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart and comparing, with unknowns in all positions",
+          "statement": "Use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart and comparing, with unknowns in all positions.",
+          "sourcePage": 31,
+          "practice": "Represent joining and separating stories with drawings, objects, and equations.",
+          "sample": {
+            "prompt": "There are 8 birds in a tree. Then 7 more birds arrive. How many birds are in the tree now?",
+            "answer": "15",
+            "steps": [
+              "The birds arriving join the group, so add.",
+              "8 + 7 = 15."
+            ]
+          }
+        },
+        {
+          "id": "1.OA.2",
+          "code": "KY.1.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20, by using objects, drawings and equations with a symbol for one unknown number to represent...",
+          "statement": "Solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20, by using objects, drawings and equations with a symbol for one unknown number to represent the problem.",
+          "sourcePage": 31,
+          "practice": "Use a worked example aligned to KY.1.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.3",
+          "code": "KY.1.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Apply properties of operations as strategies to add and subtract",
+          "statement": "Apply properties of operations as strategies to add and subtract.",
+          "sourcePage": 32,
+          "practice": "Use a worked example aligned to KY.1.OA.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.4",
+          "code": "KY.1.OA.4",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Understand subtraction as an unknown-addend problem",
+          "statement": "Understand subtraction as an unknown-addend problem.",
+          "sourcePage": 32,
+          "practice": "Use a worked example aligned to KY.1.OA.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.5",
+          "code": "KY.1.OA.5",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Relate counting to addition and subtraction",
+          "statement": "Relate counting to addition and subtraction.",
+          "sourcePage": 33,
+          "practice": "Use a worked example aligned to KY.1.OA.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.6",
+          "code": "KY.1.OA.6",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Add and subtract within 20",
+          "statement": "Add and subtract within 20. a. Fluently add and subtract within 10. b. Add and subtract within 20, demonstrating fluency for addition and subtraction within 10. Use strategies such as counting on; making 10; decomposing a number leading to a 10; using the relationship between addition and subtraction; creating equivalent but easier or known sums.",
+          "sourcePage": 33,
+          "practice": "Use a worked example aligned to KY.1.OA.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.7",
+          "code": "KY.1.OA.7",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Understand the meaning of the equal sign and determine if equations involving addition and subtraction are true or false",
+          "statement": "Understand the meaning of the equal sign and determine if equations involving addition and subtraction are true or false.",
+          "sourcePage": 35,
+          "practice": "Use a worked example aligned to KY.1.OA.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.OA.8",
+          "code": "KY.1.OA.8",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Determine the unknown whole number in an addition or subtraction equation relating three whole numbers",
+          "statement": "Determine the unknown whole number in an addition or subtraction equation relating three whole numbers.",
+          "sourcePage": 35,
+          "practice": "Use a worked example aligned to KY.1.OA.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.NBT.1",
+          "code": "KY.1.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Count and represent numbers",
+          "statement": "Count and represent numbers. a. Count forward to and backward from 120, starting at any number less than 120. b. In this range, read and write numerals and represent a number of objects with a written numeral.",
+          "sourcePage": 36,
+          "practice": "Use a worked example aligned to KY.1.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.NBT.2",
+          "code": "KY.1.NBT.2",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Understand the two-digits of a two-digit number represent amounts of tens and ones",
+          "statement": "Understand the two-digits of a two-digit number represent amounts of tens and ones. Understand the following as special cases: a. 10 can be thought of as a bundle of ten ones — called a “ten.” b. The numbers from 11 to 19 are composed of a ten and one, two, three, four, five, six, seven, eight or nine ones. c. The numbers 10, 20, 30, 40, 50, 60, 70, 80, 90 refer to one, two, three, four, five, six, seven, eight or nine tens (and 0 ones).",
+          "sourcePage": 37,
+          "practice": "Build two-digit numbers with tens and ones, and explain what each digit represents.",
+          "sample": {
+            "prompt": "How many tens and ones are in 47?",
+            "answer": "4 tens and 7 ones",
+            "steps": [
+              "The digit 4 is in the tens place, so it represents 4 tens.",
+              "The digit 7 is in the ones place, so it represents 7 ones."
+            ]
+          }
+        },
+        {
+          "id": "1.NBT.3",
+          "code": "KY.1.NBT.3",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <",
+          "statement": "Compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <.",
+          "sourcePage": 37,
+          "practice": "Use a worked example aligned to KY.1.NBT.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.NBT.4",
+          "code": "KY.1.NBT.4",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Add within 100 including adding a two-digit number and a one-digit number",
+          "statement": "Add within 100 including adding a two-digit number and a one-digit number. Add a two-digit number and a multiple of 10. a. Add within 100 using… • concrete models or drawings; • strategies based on place value; • properties of operations; • the relationship between addition and subtraction. b. Relate the addition strategy to a written method and explain the reasoning used. Understand that in adding two-digit numbers, one adds tens and tens, ones and ones; and sometimes it is necessary to compose a ten.",
+          "sourcePage": 38,
+          "practice": "Use a worked example aligned to KY.1.NBT.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.NBT.5",
+          "code": "KY.1.NBT.5",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Given a two-digit number, mentally find 10 more or 10 less than the number, without having to count; explain the reasoning used",
+          "statement": "Given a two-digit number, mentally find 10 more or 10 less than the number, without having to count; explain the reasoning used.",
+          "sourcePage": 38,
+          "practice": "Use a worked example aligned to KY.1.NBT.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.NBT.6",
+          "code": "KY.1.NBT.6",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Subtract multiples of 10 in the range 10-90 from multiples of 10 in the range 10-90 (positive or zero differences)",
+          "statement": "Subtract multiples of 10 in the range 10-90 from multiples of 10 in the range 10-90 (positive or zero differences). a. Subtract using: • concrete models or drawings; • strategies based on place value; • properties of operations; • the relationship between addition and subtraction b. Relate the subtraction strategy to a written method and explain the reasoning used. Students use strategies to subtract groups of ten from more tens. 80 – 30 can be expressed at 8 tens with 3 tens taken away which leaves 5 tens. Students explore using hundreds chart, base ten blocks, number lines and other tools.",
+          "sourcePage": 38,
+          "practice": "Use a worked example aligned to KY.1.NBT.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.MD.1",
+          "code": "KY.1.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Order three objects by length; compare the lengths of two objects indirectly by using a third object",
+          "statement": "Order three objects by length; compare the lengths of two objects indirectly by using a third object.",
+          "sourcePage": 40,
+          "practice": "Use a worked example aligned to KY.1.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.MD.2",
+          "code": "KY.1.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Express the length of an object as a whole number of same- size length units, by laying multiple copies of a shorter object (the length unit) end to end with no gaps or overlaps",
+          "statement": "Express the length of an object as a whole number of same- size length units, by laying multiple copies of a shorter object (the length unit) end to end with no gaps or overlaps.",
+          "sourcePage": 40,
+          "practice": "Use a worked example aligned to KY.1.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.MD.3",
+          "code": "KY.1.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Assign values to time and money",
+          "statement": "Assign values to time and money. a. Tell and write time in hours and half-hours using analog and digital clocks. b. Identify the coins by values (penny, nickel, dime, quarter).",
+          "sourcePage": 41,
+          "practice": "Use a worked example aligned to KY.1.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.MD.4",
+          "code": "KY.1.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Investigate questions involving categorical data",
+          "statement": "Investigate questions involving categorical data. a. Pose a question that can be answered by gathering data. b. Determine strategy for gathering data from peers. c. Organize and represent data in a table/chart with up to three categories. d. Interpret data to answer questions about the table/chart that connects to the question posed, including total number of data points, how many in each category and how many more or less are in one category than in another.",
+          "sourcePage": 42,
+          "practice": "Use a worked example aligned to KY.1.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.G.1",
+          "code": "KY.1.G.1",
+          "domain": "Geometry",
+          "name": "Distinguish between defining attributes versus non-defining attributes; build and draw shapes to possess defining attributes",
+          "statement": "Distinguish between defining attributes versus non-defining attributes; build and draw shapes to possess defining attributes.",
+          "sourcePage": 43,
+          "practice": "Use a worked example aligned to KY.1.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.G.2",
+          "code": "KY.1.G.2",
+          "domain": "Geometry",
+          "name": "Compose shapes",
+          "statement": "Compose shapes. a. Compose two-dimensional shapes to create rectangles, squares, trapezoids, triangles, half-circles, quarter-circles and composite shapes to compose new shapes from the composite shapes. b. Use three-dimensional shapes (cubes, right rectangular prisms, right circular cones and right circular cylinders) to create a composite shape and compose new shapes from the composite shapes.",
+          "sourcePage": 43,
+          "practice": "Use a worked example aligned to KY.1.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "1.G.3",
+          "code": "KY.1.G.3",
+          "domain": "Geometry",
+          "name": "Partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths and quarters, and use the phrases half of, fourth of and quarter of",
+          "statement": "Partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths and quarters, and use the phrases half of, fourth of and quarter of. Describe the whole as two of or four of the shares. Understand for these examples that decomposing into more equal shares creates smaller shares.",
+          "sourcePage": 43,
+          "practice": "Use a worked example aligned to KY.1.G.3, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Grade 2",
+      "skills": [
+        {
+          "id": "2.OA.1",
+          "code": "KY.2.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use addition and subtraction within 100 to solve one- and two-step word problems involving situations of adding to, taking from, putting together, taking apart and comparing, with unknowns in all...",
+          "statement": "Use addition and subtraction within 100 to solve one- and two-step word problems involving situations of adding to, taking from, putting together, taking apart and comparing, with unknowns in all positions, by using drawings and equations with a symbol for the unknown number to represent the problem.",
+          "sourcePage": 46,
+          "practice": "Use a worked example aligned to KY.2.OA.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.OA.2",
+          "code": "KY.2.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Fluently add and subtract within 20 using mental strategies",
+          "statement": "Fluently add and subtract within 20 using mental strategies.",
+          "sourcePage": 47,
+          "practice": "Use a worked example aligned to KY.2.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.OA.3",
+          "code": "KY.2.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Determine whether a group of objects (up to 20) has an odd or even number of members; write an equation to express an even number as a sum of two equal addends",
+          "statement": "Determine whether a group of objects (up to 20) has an odd or even number of members; write an equation to express an even number as a sum of two equal addends.",
+          "sourcePage": 48,
+          "practice": "Use a worked example aligned to KY.2.OA.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.OA.4",
+          "code": "KY.2.OA.4",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use addition to find the total number of objects arranged in rectangular arrays with up to 5 rows and up to 5 columns; write an equation to express the total as a sum of equal addends",
+          "statement": "Use addition to find the total number of objects arranged in rectangular arrays with up to 5 rows and up to 5 columns; write an equation to express the total as a sum of equal addends.",
+          "sourcePage": 48,
+          "practice": "Use a worked example aligned to KY.2.OA.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.1",
+          "code": "KY.2.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Understand that the three digits of a three-digit number represent amounts of hundreds, tens and ones",
+          "statement": "Understand that the three digits of a three-digit number represent amounts of hundreds, tens and ones. Understand the following as special cases: a. 100 can be thought of as a bundle of ten tens — called a “hundred.” b. The numbers 100, 200, 300, 400, 500, 600, 700, 800, 900 refer to one, two, three, four, five, six, seven, eight, or nine hundreds (and 0 tens and 0 ones).",
+          "sourcePage": 49,
+          "practice": "Use a worked example aligned to KY.2.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.2",
+          "code": "KY.2.NBT.2",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Count forwards and backwards within 1000; skip-count by 5s, 10s and 100s",
+          "statement": "Count forwards and backwards within 1000; skip-count by 5s, 10s and 100s.",
+          "sourcePage": 49,
+          "practice": "Use a worked example aligned to KY.2.NBT.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.3",
+          "code": "KY.2.NBT.3",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Read and write numbers to 1000 using base-ten numerals, number names and expanded form",
+          "statement": "Read and write numbers to 1000 using base-ten numerals, number names and expanded form.",
+          "sourcePage": 49,
+          "practice": "Use a worked example aligned to KY.2.NBT.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.4",
+          "code": "KY.2.NBT.4",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Compare two three-digit numbers based on meanings of the hundreds, tens and ones digits, using >, =, and < symbols to record the results of comparisons",
+          "statement": "Compare two three-digit numbers based on meanings of the hundreds, tens and ones digits, using >, =, and < symbols to record the results of comparisons.",
+          "sourcePage": 49,
+          "practice": "Use a worked example aligned to KY.2.NBT.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.5",
+          "code": "KY.2.NBT.5",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Fluently add and subtract within 100 using strategies based on place value, properties of operations and/or the relationship between addition and subtraction",
+          "statement": "Fluently add and subtract within 100 using strategies based on place value, properties of operations and/or the relationship between addition and subtraction.",
+          "sourcePage": 51,
+          "practice": "Practice adding and subtracting two-digit numbers using place-value strategies and regrouping.",
+          "sample": {
+            "prompt": "A library has 48 picture books and buys 27 more. How many picture books does it have now?",
+            "answer": "75",
+            "steps": [
+              "Add the ones: 8 + 7 = 15, which is 1 ten and 5 ones.",
+              "Add the tens, including the regrouped ten: 4 + 2 + 1 = 7 tens.",
+              "The total is 75."
+            ]
+          }
+        },
+        {
+          "id": "2.NBT.6",
+          "code": "KY.2.NBT.6",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Add up to four two-digit numbers using strategies based on place value and properties of operations",
+          "statement": "Add up to four two-digit numbers using strategies based on place value and properties of operations.",
+          "sourcePage": 52,
+          "practice": "Use a worked example aligned to KY.2.NBT.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.7",
+          "code": "KY.2.NBT.7",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Add and subtract within 1000",
+          "statement": "Add and subtract within 1000. a. Represent and solve addition and subtraction problems using… • concrete models or drawings; • strategies based on place value; • properties of operations; • the relationship between addition and subtraction and; • relate drawings and strategies to expressions or equations. b. Understand that in adding or subtracting three-digit numbers, one adds or subtracts hundreds and hundreds, tens and tens, ones and ones; and sometimes it is necessary to compose or decompose tens or hundreds.",
+          "sourcePage": 52,
+          "practice": "Use a worked example aligned to KY.2.NBT.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.8",
+          "code": "KY.2.NBT.8",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Mentally add 10 or 100 to a given number 100–900 and mentally subtract 10 or 100 from a given number 100–900",
+          "statement": "Mentally add 10 or 100 to a given number 100–900 and mentally subtract 10 or 100 from a given number 100–900.",
+          "sourcePage": 52,
+          "practice": "Use a worked example aligned to KY.2.NBT.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.NBT.9",
+          "code": "KY.2.NBT.9",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Explain why addition and subtraction strategies work, using place value and the properties of operations",
+          "statement": "Explain why addition and subtraction strategies work, using place value and the properties of operations.",
+          "sourcePage": 52,
+          "practice": "Use a worked example aligned to KY.2.NBT.9, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.1",
+          "code": "KY.2.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Measure the length of an object by selecting and using appropriate tools such as rulers, yardsticks, meter sticks and measuring tapes",
+          "statement": "Measure the length of an object by selecting and using appropriate tools such as rulers, yardsticks, meter sticks and measuring tapes.",
+          "sourcePage": 53,
+          "practice": "Use a worked example aligned to KY.2.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.2",
+          "code": "KY.2.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Measure the length of an object twice, using length units of different lengths for the two measurements; describe how the two measurements relate to the size of the unit chosen",
+          "statement": "Measure the length of an object twice, using length units of different lengths for the two measurements; describe how the two measurements relate to the size of the unit chosen.",
+          "sourcePage": 53,
+          "practice": "Use a worked example aligned to KY.2.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.3",
+          "code": "KY.2.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Estimate lengths using units of inches, feet, yards, centimeters and meters",
+          "statement": "Estimate lengths using units of inches, feet, yards, centimeters and meters.",
+          "sourcePage": 53,
+          "practice": "Use a worked example aligned to KY.2.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.4",
+          "code": "KY.2.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Measure to determine how much longer one object is than another, expressing the length difference in terms of either a customary or metric standard length unit",
+          "statement": "Measure to determine how much longer one object is than another, expressing the length difference in terms of either a customary or metric standard length unit.",
+          "sourcePage": 53,
+          "practice": "Use a worked example aligned to KY.2.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.5",
+          "code": "KY.2.MD.5",
+          "domain": "Measurement and Data",
+          "name": "Use addition and subtraction within 100 to solve word problems involving lengths that are given in the same units by using drawings and equations with a symbol for the unknown number to represent...",
+          "statement": "Use addition and subtraction within 100 to solve word problems involving lengths that are given in the same units by using drawings and equations with a symbol for the unknown number to represent the problem.",
+          "sourcePage": 55,
+          "practice": "Use a worked example aligned to KY.2.MD.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.6",
+          "code": "KY.2.MD.6",
+          "domain": "Measurement and Data",
+          "name": "Represent whole numbers as lengths from 0 on a number line with equally spaced points corresponding to the numbers 0, 1, 2, ... and represent whole-number sums and differences within 100 on a...",
+          "statement": "Represent whole numbers as lengths from 0 on a number line with equally spaced points corresponding to the numbers 0, 1, 2, ... and represent whole-number sums and differences within 100 on a number line.",
+          "sourcePage": 55,
+          "practice": "Use a worked example aligned to KY.2.MD.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.7",
+          "code": "KY.2.MD.7",
+          "domain": "Measurement and Data",
+          "name": "Tell and write time from analog and digital clocks to the nearest five minutes, using a.m. and p.m",
+          "statement": "Tell and write time from analog and digital clocks to the nearest five minutes, using a.m. and p.m.",
+          "sourcePage": 56,
+          "practice": "Use a worked example aligned to KY.2.MD.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.8",
+          "code": "KY.2.MD.8",
+          "domain": "Measurement and Data",
+          "name": "Solve word problems with adding and subtracting within 100, (not using dollars and cents simultaneously) using the ＄and ￠ symbols appropriately (not including decimal notation)",
+          "statement": "Solve word problems with adding and subtracting within 100, (not using dollars and cents simultaneously) using the ＄and ￠ symbols appropriately (not including decimal notation).",
+          "sourcePage": 56,
+          "practice": "Use a worked example aligned to KY.2.MD.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.9",
+          "code": "KY.2.MD.9",
+          "domain": "Measurement and Data",
+          "name": "Investigate questions involving measurements",
+          "statement": "Investigate questions involving measurements. a. Identify a statistical question focused on measurements. b. Generate measurement data by measuring lengths of several objects to the nearest whole unit, or by making repeated measurements of the same object. c. Show the measurements by making a dot plot, where the horizontal scale is marked off in whole-number units.",
+          "sourcePage": 57,
+          "practice": "Use a worked example aligned to KY.2.MD.9, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.MD.10",
+          "code": "KY.2.MD.10",
+          "domain": "Measurement and Data",
+          "name": "Create a pictograph and a bar graph (with single-unit scale) to represent a data set with up to four categories",
+          "statement": "Create a pictograph and a bar graph (with single-unit scale) to represent a data set with up to four categories. Solve simple put together, take-apart and compare problems using information presented in a bar graph.",
+          "sourcePage": 57,
+          "practice": "Read graph scales carefully, compare categories, and use the data to answer questions.",
+          "sample": {
+            "prompt": "A class's favorite-color graph shows 5 votes for blue, 3 for green, and 4 for red. How many students voted altogether?",
+            "answer": "12",
+            "steps": [
+              "Add the votes for each color: 5 + 3 + 4.",
+              "5 + 3 + 4 = 12 students."
+            ]
+          }
+        },
+        {
+          "id": "2.G.1",
+          "code": "KY.2.G.1",
+          "domain": "Geometry",
+          "name": "Recognize and draw shapes having specified attributes, such as a given number of angles or sides",
+          "statement": "Recognize and draw shapes having specified attributes, such as a given number of angles or sides. Identify triangles, quadrilaterals, pentagons, hexagons and cubes (identify number of faces).",
+          "sourcePage": 58,
+          "practice": "Use a worked example aligned to KY.2.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.G.2",
+          "code": "KY.2.G.2",
+          "domain": "Geometry",
+          "name": "Partition a rectangle into rows and columns of same-size squares and count to find the total number of them",
+          "statement": "Partition a rectangle into rows and columns of same-size squares and count to find the total number of them.",
+          "sourcePage": 58,
+          "practice": "Use a worked example aligned to KY.2.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "2.G.3",
+          "code": "KY.2.G.3",
+          "domain": "Geometry",
+          "name": "Partition circles and rectangles into two, three, or four equal shares; describe the shares using the words halves, thirds, half of, a third of, etc.; and describe the whole as two halves, three...",
+          "statement": "Partition circles and rectangles into two, three, or four equal shares; describe the shares using the words halves, thirds, half of, a third of, etc.; and describe the whole as two halves, three thirds, four fourths. Recognize that equal shares of identical wholes need not have the same shape.",
+          "sourcePage": 58,
+          "practice": "Use a worked example aligned to KY.2.G.3, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Grade 3",
+      "skills": [
+        {
+          "id": "3.OA.1",
+          "code": "KY.3.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Interpret and demonstrate products of whole numbers",
+          "statement": "Interpret and demonstrate products of whole numbers.",
+          "sourcePage": 62,
+          "practice": "Use a worked example aligned to KY.3.OA.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.2",
+          "code": "KY.3.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Interpret and demonstrate whole-number quotients of whole numbers, where objects are partitioned into equal shares",
+          "statement": "Interpret and demonstrate whole-number quotients of whole numbers, where objects are partitioned into equal shares.",
+          "sourcePage": 62,
+          "practice": "Use a worked example aligned to KY.3.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.3",
+          "code": "KY.3.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use multiplication and division within 100 to solve word problems in situations involving equal groups, arrays and measurement quantities, by using drawings and equations with a symbol for the...",
+          "statement": "Use multiplication and division within 100 to solve word problems in situations involving equal groups, arrays and measurement quantities, by using drawings and equations with a symbol for the unknown number to represent the problem.",
+          "sourcePage": 62,
+          "practice": "Identify equal groups in story problems and connect multiplication to a drawing or equation.",
+          "sample": {
+            "prompt": "Four tables each have 6 students. How many students are seated at the tables?",
+            "answer": "24",
+            "steps": [
+              "There are 4 equal groups of 6.",
+              "Multiply: 4 × 6 = 24 students."
+            ]
+          }
+        },
+        {
+          "id": "3.OA.4",
+          "code": "KY.3.OA.4",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Determine the unknown whole number in a multiplication or division equation relating three whole numbers",
+          "statement": "Determine the unknown whole number in a multiplication or division equation relating three whole numbers.",
+          "sourcePage": 62,
+          "practice": "Use a worked example aligned to KY.3.OA.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.5",
+          "code": "KY.3.OA.5",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Apply properties of operations as strategies to multiply and divide",
+          "statement": "Apply properties of operations as strategies to multiply and divide.",
+          "sourcePage": 63,
+          "practice": "Use a worked example aligned to KY.3.OA.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.6",
+          "code": "KY.3.OA.6",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Understand division as an unknown-factor problem",
+          "statement": "Understand division as an unknown-factor problem.",
+          "sourcePage": 63,
+          "practice": "Use a worked example aligned to KY.3.OA.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.7",
+          "code": "KY.3.OA.7",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Fluently multiply and divide within 100, using strategies such as the relationship between multiplication and division or properties of operations",
+          "statement": "Fluently multiply and divide within 100, using strategies such as the relationship between multiplication and division or properties of operations.",
+          "sourcePage": 64,
+          "practice": "Use a worked example aligned to KY.3.OA.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.8",
+          "code": "KY.3.OA.8",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use various strategies to solve two-step word problems using the four operations (involving only whole numbers with whole number answers)",
+          "statement": "Use various strategies to solve two-step word problems using the four operations (involving only whole numbers with whole number answers). Represent these problems using equations with a letter standing for the unknown quantity. Assess the reasonableness of answers using mental computation and estimation strategies including rounding.",
+          "sourcePage": 65,
+          "practice": "Use a worked example aligned to KY.3.OA.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.OA.9",
+          "code": "KY.3.OA.9",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Identify arithmetic patterns (including patterns in the addition table or multiplication table) and explain them using properties of operations",
+          "statement": "Identify arithmetic patterns (including patterns in the addition table or multiplication table) and explain them using properties of operations.",
+          "sourcePage": 65,
+          "practice": "Use a worked example aligned to KY.3.OA.9, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.NBT.1",
+          "code": "KY.3.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Use place value understanding to round whole numbers to the nearest 10 or 100",
+          "statement": "Use place value understanding to round whole numbers to the nearest 10 or 100.",
+          "sourcePage": 67,
+          "practice": "Use a worked example aligned to KY.3.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.NBT.2",
+          "code": "KY.3.NBT.2",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Fluently add and subtract within 1000 using strategies and algorithms based on place value, properties of operations and/or the relationship between addition and subtraction",
+          "statement": "Fluently add and subtract within 1000 using strategies and algorithms based on place value, properties of operations and/or the relationship between addition and subtraction.",
+          "sourcePage": 67,
+          "practice": "Use a worked example aligned to KY.3.NBT.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.NBT.3",
+          "code": "KY.3.NBT.3",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Multiply one-digit whole numbers by multiples of 10 in the range of 10–90 using strategies based on place value and properties of operations",
+          "statement": "Multiply one-digit whole numbers by multiples of 10 in the range of 10–90 using strategies based on place value and properties of operations.",
+          "sourcePage": 67,
+          "practice": "Use a worked example aligned to KY.3.NBT.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.NF.1",
+          "code": "KY.3.NF.1",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Understand a fraction 1 𝑏𝑏 as the quantity formed by 1 part when a whole is partitioned into b equal parts; understand a fraction 𝑎𝑎 𝑏𝑏 as the quantity formed by a parts of size 1 𝑏𝑏",
+          "statement": "Understand a fraction 1 𝑏𝑏 as the quantity formed by 1 part when a whole is partitioned into b equal parts; understand a fraction 𝑎𝑎 𝑏𝑏 as the quantity formed by a parts of size 1 𝑏𝑏.",
+          "sourcePage": 68,
+          "practice": "Draw equal partitions and label the whole and the number of equal parts.",
+          "sample": {
+            "prompt": "A strip is divided into 8 equal parts. What fraction of the strip is one part?",
+            "answer": "1/8",
+            "steps": [
+              "The whole is divided into 8 equal parts, so the denominator is 8.",
+              "One part is one of those 8 parts: 1/8."
+            ]
+          }
+        },
+        {
+          "id": "3.NF.2",
+          "code": "KY.3.NF.2",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Understand a fraction as a number on the number line; represent fractions on a number line",
+          "statement": "Understand a fraction as a number on the number line; represent fractions on a number line. a. Represent a fraction 1 𝑏𝑏 (unit fraction) on a number line by defining the interval from 0 to 1 as the whole and partitioning it into b equal parts. • Recognize each part has size 1 𝑏𝑏. • a unit fraction, 1 𝑏𝑏 is located 1 𝑏𝑏 of a whole unit from 0 on the number line. b. Represent a non-unit fraction 𝑎𝑎 𝑏𝑏 on a number line by marking off a lengths of 1 𝑏𝑏 (unit fractions) from 0. Recognize that the resulting interval has size 𝑎𝑎 𝑏𝑏 and that its endpoint locates the non-unit fraction 𝑎𝑎 𝑏𝑏 on the number line.",
+          "sourcePage": 68,
+          "practice": "Use a worked example aligned to KY.3.NF.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.NF.3",
+          "code": "KY.3.NF.3",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Explain equivalence of fractions in special cases and compare fractions by reasoning about their size",
+          "statement": "Explain equivalence of fractions in special cases and compare fractions by reasoning about their size. a. Understand two fractions as equivalent (equal) if they are the same size, or same point on a number line. b. Recognize and generate simple equivalent fractions. Explain why the fractions are equivalent through writing or drawing. c. Express whole numbers as fractions and recognize fractions that are equivalent to whole numbers. d. Compare two fractions with the same numerator or the same denominator by reasoning about their size. Recognize that comparisons are valid only when the two fractions refer to the same whole. Record the results of comparisons with the symbols >, =, or <, and justify the conclusions.",
+          "sourcePage": 69,
+          "practice": "Use a worked example aligned to KY.3.NF.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.1",
+          "code": "KY.3.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Tell and write time to the nearest minute and measure elapsed time intervals in minutes",
+          "statement": "Tell and write time to the nearest minute and measure elapsed time intervals in minutes. Solve word problems involving addition and subtraction of time intervals within and across the hour in minutes.",
+          "sourcePage": 70,
+          "practice": "Use a worked example aligned to KY.3.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.2",
+          "code": "KY.3.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Measure and solve problems involving mass and liquid volume",
+          "statement": "Measure and solve problems involving mass and liquid volume. a. Measure and estimate masses and liquid volumes of objects using standard units of grams (g), kilograms (kg) and liters (L). b. Add, subtract, multiply, or divide to solve one-step word problems involving masses or volumes that are given in the same units.",
+          "sourcePage": 70,
+          "practice": "Use a worked example aligned to KY.3.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.3",
+          "code": "KY.3.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Investigate questions involving categorical data",
+          "statement": "Investigate questions involving categorical data. a. Identify a statistical question focused on categorical data and gather data; b. Create a scaled pictograph and a scaled bar graph to represent a data set (using technology or by hand); c. Make observations from the graph about the question posed, including “how many more” and “how many less” questions.",
+          "sourcePage": 71,
+          "practice": "Use a worked example aligned to KY.3.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.4",
+          "code": "KY.3.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Investigate questions involving numerical data",
+          "statement": "Investigate questions involving numerical data. a. Identify a statistical question focused on numerical data; b. Generate measurement data by measuring lengths using rulers marked with halves and fourths of an inch. c. Show the data by making a dot plot where the horizontal scale is marked off in appropriate units – whole numbers, halves, or quarters. d. Make observations from the graph about the question posed, including questions about the shape of the data and compare responses.",
+          "sourcePage": 71,
+          "practice": "Use a worked example aligned to KY.3.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.5",
+          "code": "KY.3.MD.5",
+          "domain": "Measurement and Data",
+          "name": "Recognize area as an attribute of plane figures and understand concepts of area measurement",
+          "statement": "Recognize area as an attribute of plane figures and understand concepts of area measurement.",
+          "sourcePage": 72,
+          "practice": "Use a worked example aligned to KY.3.MD.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.6",
+          "code": "KY.3.MD.6",
+          "domain": "Measurement and Data",
+          "name": "Measure areas by counting unit squares (square cm, square m, square in, square ft. and improvised units)",
+          "statement": "Measure areas by counting unit squares (square cm, square m, square in, square ft. and improvised units).",
+          "sourcePage": 72,
+          "practice": "Use a worked example aligned to KY.3.MD.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.7",
+          "code": "KY.3.MD.7",
+          "domain": "Measurement and Data",
+          "name": "Relate area to the operations of multiplication and addition",
+          "statement": "Relate area to the operations of multiplication and addition. a. Find the area of a rectangle with whole-number side lengths by tiling it and show the area is the same as would be found by multiplying the side lengths. b. Multiply side lengths to find areas of rectangles with whole- number side lengths in the context of solving real world and mathematical problems and represent whole-number products as rectangular areas in mathematical reasoning. c. Use tiling to show in a concrete case the area of a rectangle with whole-number side lengths a and b + c is the sum of a × b d.",
+          "sourcePage": 72,
+          "practice": "Use a worked example aligned to KY.3.MD.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.MD.8",
+          "code": "KY.3.MD.8",
+          "domain": "Measurement and Data",
+          "name": "Solve real world and mathematical problems involving perimeters of polygons",
+          "statement": "Solve real world and mathematical problems involving perimeters of polygons. a. Find the perimeter given the side lengths of a polygon. b. Find an unknown side length, given the perimeter and some lengths. c. Draw rectangles with the same perimeter and different areas or with the same area and different perimeters.",
+          "sourcePage": 74,
+          "practice": "Use a worked example aligned to KY.3.MD.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.G.1",
+          "code": "KY.3.G.1",
+          "domain": "Geometry",
+          "name": "Classify polygons by attributes",
+          "statement": "Classify polygons by attributes. a. Recognize and classify polygons based on the number of sides and vertices (triangles, quadrilaterals, pentagons and hexagons). b. Recognize and classify quadrilaterals (rectangles, squares, parallelograms, rhombuses, trapezoids) by side lengths and understanding shapes in different categories may share attributes and the shared attributes can define a larger category. c. Identify shapes that do not belong to a given category or subcategory.",
+          "sourcePage": 75,
+          "practice": "Use a worked example aligned to KY.3.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "3.G.2",
+          "code": "KY.3.G.2",
+          "domain": "Geometry",
+          "name": "Partition shapes into parts with equal areas",
+          "statement": "Partition shapes into parts with equal areas. Express the area of each part as a unit fraction of the whole.",
+          "sourcePage": 75,
+          "practice": "Use a worked example aligned to KY.3.G.2, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Grade 4",
+      "skills": [
+        {
+          "id": "4.OA.1",
+          "code": "KY.4.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Interpret a multiplication equation as a comparison",
+          "statement": "Interpret a multiplication equation as a comparison. Represent verbal statements of multiplicative comparisons as multiplication equations.",
+          "sourcePage": 78,
+          "practice": "Use a worked example aligned to KY.4.OA.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.OA.2",
+          "code": "KY.4.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Multiply or divide to solve word problems involving multiplicative comparisons by using drawings and equations with a symbol for the unknown number to represent the problem, distinguishing...",
+          "statement": "Multiply or divide to solve word problems involving multiplicative comparisons by using drawings and equations with a symbol for the unknown number to represent the problem, distinguishing multiplicative comparison from additive comparison.",
+          "sourcePage": 78,
+          "practice": "Use a worked example aligned to KY.4.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.OA.3",
+          "code": "KY.4.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Solve multistep problems",
+          "statement": "Solve multistep problems. a. Perform operations in the conventional order when there are no parentheses to specify a particular order. b. Solve multistep word problems posed with whole numbers and having whole-number answers using the four operations, including problems in which remainders must be interpreted. Represent these problems using equations with a letter standing for the unknown quantity. Assess the reasonableness of answers using mental computations and estimation strategies including rounding.",
+          "sourcePage": 78,
+          "practice": "Use a worked example aligned to KY.4.OA.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.OA.4",
+          "code": "KY.4.OA.4",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Find factors and multiples of numbers in the range 1-100",
+          "statement": "Find factors and multiples of numbers in the range 1-100. a. Find all factor pairs for a given whole number. b. Recognize that a whole number is a multiple of each of its factors. c. Determine whether a given whole number is a multiple of a given one-digit number. d. Determine whether a given whole number is prime or composite.",
+          "sourcePage": 80,
+          "practice": "Use a worked example aligned to KY.4.OA.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.OA.5",
+          "code": "KY.4.OA.5",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Generate a number or shape pattern that follows a given rule",
+          "statement": "Generate a number or shape pattern that follows a given rule. Identify apparent features of the pattern not explicit in the rule itself.",
+          "sourcePage": 81,
+          "practice": "Use a worked example aligned to KY.4.OA.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NBT.1",
+          "code": "KY.4.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Recognize in a multi-digit whole number, a digit in one place represents ten times what it represents in the place to its right",
+          "statement": "Recognize in a multi-digit whole number, a digit in one place represents ten times what it represents in the place to its right.",
+          "sourcePage": 82,
+          "practice": "Use a worked example aligned to KY.4.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NBT.2",
+          "code": "KY.4.NBT.2",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Represent and compare multi-digit whole numbers",
+          "statement": "Represent and compare multi-digit whole numbers. a. Read and write multi-digit whole numbers using base-ten numerals, number names and expanded form. b. Compare two multi-digit numbers based on meanings of the digit in each place, using >, =, and < symbols to record the results of comparisons.",
+          "sourcePage": 82,
+          "practice": "Use a worked example aligned to KY.4.NBT.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NBT.3",
+          "code": "KY.4.NBT.3",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Use place value understanding to round multi-digit whole numbers to any place",
+          "statement": "Use place value understanding to round multi-digit whole numbers to any place.",
+          "sourcePage": 82,
+          "practice": "Use a worked example aligned to KY.4.NBT.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NBT.4",
+          "code": "KY.4.NBT.4",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Fluently add and subtract multi-digit whole numbers using an algorithm",
+          "statement": "Fluently add and subtract multi-digit whole numbers using an algorithm.",
+          "sourcePage": 84,
+          "practice": "Use a worked example aligned to KY.4.NBT.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NBT.5",
+          "code": "KY.4.NBT.5",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Multiply whole numbers ● Up to four digit number by a one-digit number ● Two-digit number by two-digit number Multiply using strategies based on place value and the properties of operations",
+          "statement": "Multiply whole numbers ● Up to four digit number by a one-digit number ● Two-digit number by two-digit number Multiply using strategies based on place value and the properties of operations. Illustrate and explain the calculation by using equations, rectangular arrays and/or area models.",
+          "sourcePage": 84,
+          "practice": "Break factors apart by place value, then check the product with an estimate.",
+          "sample": {
+            "prompt": "A school orders 3 boxes with 214 pencils in each box. How many pencils are ordered?",
+            "answer": "642",
+            "steps": [
+              "Multiply the hundreds, tens, and ones by 3.",
+              "3 × 214 = 3 × 200 + 3 × 10 + 3 × 4 = 600 + 30 + 12.",
+              "Add: 600 + 30 + 12 = 642 pencils."
+            ]
+          }
+        },
+        {
+          "id": "4.NBT.6",
+          "code": "KY.4.NBT.6",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Divide up to four-digit dividends by one-digit divisors",
+          "statement": "Divide up to four-digit dividends by one-digit divisors. Find whole number quotients and remainders using ● strategies based on place value ● the properties of operations ● the relationship between multiplication and division Illustrate and explain the calculation by using equations, rectangular arrays and/or area models.",
+          "sourcePage": 85,
+          "practice": "Use a worked example aligned to KY.4.NBT.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.1",
+          "code": "KY.4.NF.1",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Understand and generate equivalent fractions",
+          "statement": "Understand and generate equivalent fractions. a. Use visual fraction models to recognize and generate equivalent fractions that have different numerators/denominators even though they are the same size. b. Explain why a fraction 𝑎𝑎 𝑏𝑏 is equivalent to a fraction (𝑛𝑛 × 𝑎𝑎) (𝑛𝑛 × 𝑏𝑏).",
+          "sourcePage": 86,
+          "practice": "Use a worked example aligned to KY.4.NF.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.2",
+          "code": "KY.4.NF.2",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Compare two fractions with different numerators and different denominators using the symbols <, =, or >",
+          "statement": "Compare two fractions with different numerators and different denominators using the symbols <, =, or >. Recognize comparisons are valid only when the two fractions refer to the same whole. Justify the conclusions.",
+          "sourcePage": 86,
+          "practice": "Use a worked example aligned to KY.4.NF.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.3",
+          "code": "KY.4.NF.3",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Understand a fraction 𝑎𝑎 𝑏𝑏 with a > 1 as a sum of fractions 1 𝑏𝑏",
+          "statement": "Understand a fraction 𝑎𝑎 𝑏𝑏 with a > 1 as a sum of fractions 1 𝑏𝑏. a. Understand addition and subtraction of fractions as joining and separating parts referring to the same whole. b. Decomposing a fraction into a sum of fractions with the same denominator in more than one way, recording each decomposition by an equation. Justify decompositions. c. Add and subtract mixed numbers with like denominators. d. Solve word problems involving addition and subtraction of fractions referring to the same whole and having like denominators.",
+          "sourcePage": 88,
+          "practice": "Use fraction strips or number lines to add and subtract parts of the same-sized whole.",
+          "sample": {
+            "prompt": "A recipe uses 2/8 cup of raisins and 3/8 cup of nuts. How many cups are used altogether?",
+            "answer": "5/8",
+            "steps": [
+              "The denominators are the same, so add the numerators: 2 + 3 = 5.",
+              "Keep the denominator 8: 5/8 cup."
+            ]
+          }
+        },
+        {
+          "id": "4.NF.4",
+          "code": "KY.4.NF.4",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Apply and extend previous understandings of multiplication to multiply a fraction by a whole number",
+          "statement": "Apply and extend previous understandings of multiplication to multiply a fraction by a whole number. a. Understand a fraction 𝑎𝑎 𝑏𝑏 as a multiple of 1 𝑏𝑏. b. Understand a multiple of 𝑎𝑎 𝑏𝑏 as a multiple of 1 𝑏𝑏 and use this understanding to multiply a fraction by a whole number. c. Solve word problems involving multiplication of a fraction by a whole number.",
+          "sourcePage": 88,
+          "practice": "Use a worked example aligned to KY.4.NF.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.5",
+          "code": "KY.4.NF.5",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Convert and add fractions with denominators of 10 and 100",
+          "statement": "Convert and add fractions with denominators of 10 and 100. a. Convert a fraction with a denominator of 10 to an equivalent fraction with a denominator of 100. b. Add two fractions with respective denominators 10 and 100.",
+          "sourcePage": 90,
+          "practice": "Use a worked example aligned to KY.4.NF.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.6",
+          "code": "KY.4.NF.6",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Use decimal notation for fractions with denominators 10 or 100",
+          "statement": "Use decimal notation for fractions with denominators 10 or 100.",
+          "sourcePage": 90,
+          "practice": "Use a worked example aligned to KY.4.NF.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.NF.7",
+          "code": "KY.4.NF.7",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Compare two decimals to hundredths",
+          "statement": "Compare two decimals to hundredths. a. Compare two decimals to hundredths by reasoning about their size. b. Recognize that comparisons are valid only when the two decimals refer to the same whole. c. Record the results of comparisons with the symbols >, =, or < and justify the conclusions.",
+          "sourcePage": 90,
+          "practice": "Use a worked example aligned to KY.4.NF.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.1",
+          "code": "KY.4.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Know relative size of measurement units (mass, weight, liquid volume, length, time) within one system of units (metric system, U.S. standard system and time)",
+          "statement": "Know relative size of measurement units (mass, weight, liquid volume, length, time) within one system of units (metric system, U.S. standard system and time). a. Understand the relationship of measurement units within any given measurement system. b. Within any given measurement system, express measurements in a larger unit in terms of a smaller unit. c. Record measurement equivalents in a two-column table.",
+          "sourcePage": 92,
+          "practice": "Use a worked example aligned to KY.4.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.2",
+          "code": "KY.4.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Use the four operations to solve word problems involving distances, intervals of time, liquid volumes, masses of objects and money",
+          "statement": "Use the four operations to solve word problems involving distances, intervals of time, liquid volumes, masses of objects and money. a. Solve measurement problems involving whole number, simple fractions or decimals. b. Solve problems that require converting a given measurement from a larger unit to a smaller unit within a common measurement system, such as 2 km = 2,000 m. c. Visually display measurement quantities using representations such as number lines that feature a measurement scale.",
+          "sourcePage": 92,
+          "practice": "Use a worked example aligned to KY.4.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.3",
+          "code": "KY.4.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Apply the area and perimeter formulas for rectangles in real world and mathematical problems",
+          "statement": "Apply the area and perimeter formulas for rectangles in real world and mathematical problems.",
+          "sourcePage": 92,
+          "practice": "Use a worked example aligned to KY.4.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.4",
+          "code": "KY.4.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Use dot plots to analyze data to a statistical question",
+          "statement": "Use dot plots to analyze data to a statistical question. a. Identify a statistical question focused on numerical data. b. Make a dot plot to display a data set of measurements in fractions of a unit ( 1 2, 1 4, 1 8). c. Solve problems involving addition and subtraction of fractions by using information presented in dot plots.",
+          "sourcePage": 94,
+          "practice": "Use a worked example aligned to KY.4.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.5",
+          "code": "KY.4.MD.5",
+          "domain": "Measurement and Data",
+          "name": "Recognize angles as geometric shapes that are formed wherever two rays share a common endpoint and understand concepts of angle measurement",
+          "statement": "Recognize angles as geometric shapes that are formed wherever two rays share a common endpoint and understand concepts of angle measurement.",
+          "sourcePage": 95,
+          "practice": "Use a worked example aligned to KY.4.MD.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.6",
+          "code": "KY.4.MD.6",
+          "domain": "Measurement and Data",
+          "name": "Measure angles in whole-number degrees using a protractor",
+          "statement": "Measure angles in whole-number degrees using a protractor. Sketch angles of specified measure.",
+          "sourcePage": 95,
+          "practice": "Use a worked example aligned to KY.4.MD.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.MD.7",
+          "code": "KY.4.MD.7",
+          "domain": "Measurement and Data",
+          "name": "Recognize angle measure as additive",
+          "statement": "Recognize angle measure as additive. When an angle is decomposed into non-overlapping parts, the angle measure of the whole is the sum of the angle measures of the parts. Solve addition and subtraction problems to find unknown angles on a diagram in real world and mathematical problems.",
+          "sourcePage": 95,
+          "practice": "Use a worked example aligned to KY.4.MD.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.G.1",
+          "code": "KY.4.G.1",
+          "domain": "Geometry",
+          "name": "Draw points, lines, line segments, rays, angles (right, acute, obtuse) and perpendicular and parallel lines",
+          "statement": "Draw points, lines, line segments, rays, angles (right, acute, obtuse) and perpendicular and parallel lines. Identify these in two- dimensional figures.",
+          "sourcePage": 96,
+          "practice": "Use a worked example aligned to KY.4.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.G.2",
+          "code": "KY.4.G.2",
+          "domain": "Geometry",
+          "name": "Classify two-dimensional figures based on the presence or absence of parallel or perpendicular lines, or the presence of absence of angles of a specified size",
+          "statement": "Classify two-dimensional figures based on the presence or absence of parallel or perpendicular lines, or the presence of absence of angles of a specified size. Recognize right triangles as a category and identify right triangles.",
+          "sourcePage": 96,
+          "practice": "Use a worked example aligned to KY.4.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "4.G.3",
+          "code": "KY.4.G.3",
+          "domain": "Geometry",
+          "name": "Identify lines of symmetry",
+          "statement": "Identify lines of symmetry. a. Recognize a line of symmetry for a two-dimensional figure. b. Identify line-symmetric figures and draw lines of symmetry.",
+          "sourcePage": 96,
+          "practice": "Use a worked example aligned to KY.4.G.3, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Grade 5",
+      "skills": [
+        {
+          "id": "5.OA.1",
+          "code": "KY.5.OA.1",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Use parentheses, brackets or braces in numerical expressions and evaluate expressions that include symbols",
+          "statement": "Use parentheses, brackets or braces in numerical expressions and evaluate expressions that include symbols.",
+          "sourcePage": 98,
+          "practice": "Use a worked example aligned to KY.5.OA.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.OA.2",
+          "code": "KY.5.OA.2",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Write simple expressions with numbers and interpret numerical expressions without evaluating them",
+          "statement": "Write simple expressions with numbers and interpret numerical expressions without evaluating them.",
+          "sourcePage": 98,
+          "practice": "Use a worked example aligned to KY.5.OA.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.OA.3",
+          "code": "KY.5.OA.3",
+          "domain": "Operations and Algebraic Thinking",
+          "name": "Generate numerical patterns for situations",
+          "statement": "Generate numerical patterns for situations. a. Generate a rule for growing patterns, identifying the relationship between corresponding terms (x, y). b. Generate patterns using one or two given rules (x, y). c. Use tables, ordered pairs and graphs to represent the relationship between the quantities.",
+          "sourcePage": 99,
+          "practice": "Use a worked example aligned to KY.5.OA.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.1",
+          "code": "KY.5.NBT.1",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Recognize that in a multi-digit number, a digit in one place represents 10 times as much as it represents in the place to its right and 1 10 of what it represents in the place to its left",
+          "statement": "Recognize that in a multi-digit number, a digit in one place represents 10 times as much as it represents in the place to its right and 1 10 of what it represents in the place to its left.",
+          "sourcePage": 100,
+          "practice": "Use a worked example aligned to KY.5.NBT.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.2",
+          "code": "KY.5.NBT.2",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Multiply and divide by powers of 10. ● Explain patterns in the number of zeros of the product when multiplying a number by powers of 10. ● Explain patterns in the placement of the decimal point...",
+          "statement": "Multiply and divide by powers of 10. ● Explain patterns in the number of zeros of the product when multiplying a number by powers of 10. ● Explain patterns in the placement of the decimal point when a decimal is multiplied or divided by a power of 10. ● Use whole-number exponents to denote powers of 10.",
+          "sourcePage": 100,
+          "practice": "Use a worked example aligned to KY.5.NBT.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.3",
+          "code": "KY.5.NBT.3",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Read, write and compare decimals to thousandths",
+          "statement": "Read, write and compare decimals to thousandths. a. Read and write decimals to thousandths using base-ten numerals, number names and expanded form. b. Compare two decimals to thousandths based on meanings of the digits in each place, using >, =, and < symbols to record the results of comparisons.",
+          "sourcePage": 101,
+          "practice": "Use a worked example aligned to KY.5.NBT.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.4",
+          "code": "KY.5.NBT.4",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Use place value understanding to round decimals to any place",
+          "statement": "Use place value understanding to round decimals to any place.",
+          "sourcePage": 101,
+          "practice": "Use a worked example aligned to KY.5.NBT.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.5",
+          "code": "KY.5.NBT.5",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Fluently multiply multi-digit whole numbers (not to exceed four-digit by two-digit multiplication) using an algorithm",
+          "statement": "Fluently multiply multi-digit whole numbers (not to exceed four-digit by two-digit multiplication) using an algorithm.",
+          "sourcePage": 102,
+          "practice": "Use a worked example aligned to KY.5.NBT.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.6",
+          "code": "KY.5.NBT.6",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Divide up to four-digit dividends by two-digit divisors",
+          "statement": "Divide up to four-digit dividends by two-digit divisors. a. Find whole-number quotients of whole numbers with up to four-digit dividends and two-digit divisors using… ● strategies based on place value ● the properties of operations ● the relationship between multiplication and division b. Illustrate and explain the calculation by using equations, rectangular arrays and/or area models.",
+          "sourcePage": 102,
+          "practice": "Use a worked example aligned to KY.5.NBT.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NBT.7",
+          "code": "KY.5.NBT.7",
+          "domain": "Number and Operations in Base Ten",
+          "name": "Operations with decimals to hundredths",
+          "statement": "Operations with decimals to hundredths. a. Add, subtract, multiply and divide decimals to hundredths using… ● concrete models or drawings ● strategies based on place value ● properties of operations ● the relationship between addition and subtraction b. Relate the strategy to a written method and explain the reasoning used.",
+          "sourcePage": 103,
+          "practice": "Estimate first, then calculate with decimal points aligned and check whether the result is reasonable.",
+          "sample": {
+            "prompt": "A notebook costs $2.35 and a pen costs $1.40. What is their total cost?",
+            "answer": "$3.75",
+            "steps": [
+              "Line up the decimal points.",
+              "Add the hundredths, tenths, and ones: 2.35 + 1.40 = 3.75.",
+              "The total cost is $3.75."
+            ]
+          }
+        },
+        {
+          "id": "5.NF.1",
+          "code": "KY.5.NF.1",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Efficiently add and subtract fractions with unlike denominators (including mixed numbers) by… ● using reasoning strategies, such as counting up on a number line or creating visual fraction models...",
+          "statement": "Efficiently add and subtract fractions with unlike denominators (including mixed numbers) by… ● using reasoning strategies, such as counting up on a number line or creating visual fraction models ● finding common denominators",
+          "sourcePage": 105,
+          "practice": "Use a worked example aligned to KY.5.NF.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NF.2",
+          "code": "KY.5.NF.2",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Solve word problems involving addition and subtraction of fractions",
+          "statement": "Solve word problems involving addition and subtraction of fractions. a. Solve word problems involving addition and subtraction of fractions referring to the same whole, including cases of unlike denominators. b. Use benchmark fractions and number sense of fractions to estimate mentally and assess the reasonableness of answers.",
+          "sourcePage": 105,
+          "practice": "Represent fraction word problems with a number line or equation, and check that the answer fits the whole.",
+          "sample": {
+            "prompt": "Lena walked 1/4 mile in the morning and 2/4 mile in the afternoon. How far did she walk altogether?",
+            "answer": "3/4 mile",
+            "steps": [
+              "The denominators are alike, so add the numerators: 1 + 2 = 3.",
+              "Keep the denominator 4: 3/4 mile."
+            ]
+          }
+        },
+        {
+          "id": "5.NF.3",
+          "code": "KY.5.NF.3",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Interpret a fraction as division of the numerator by the denominator ( 𝑎𝑎 𝑏𝑏 = a ÷ b)",
+          "statement": "Interpret a fraction as division of the numerator by the denominator ( 𝑎𝑎 𝑏𝑏 = a ÷ b). Solve word problems involving division of whole numbers leading to answers in the form of fractions or mixed numbers by using visual fraction models or equations to represent the problem.",
+          "sourcePage": 107,
+          "practice": "Use a worked example aligned to KY.5.NF.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NF.4",
+          "code": "KY.5.NF.4",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Apply and extend previous understanding of multiplication to multiply a fraction or whole number by a fraction",
+          "statement": "Apply and extend previous understanding of multiplication to multiply a fraction or whole number by a fraction. a. Interpret the product ( 𝑎𝑎 𝑏𝑏) x q as a parts of a partition of q into b equal parts; equivalently, as the result of a sequence of operations a x q ÷ b. b. Find the area of a rectangle with fractional side lengths by tiling it with squares of the appropriate unit fraction side lengths and show that the area is the same as would be found by multiplying the side lengths. Multiply fractional side lengths to find areas of rectangles and represent fraction products as rectangular areas.",
+          "sourcePage": 107,
+          "practice": "Use a worked example aligned to KY.5.NF.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NF.5",
+          "code": "KY.5.NF.5",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Interpret multiplication as scaling (resizing), by:",
+          "statement": "Interpret multiplication as scaling (resizing), by: a. Comparing the size of a product to the size of one factor on the basis of the size of the other factor, without performing the indicated multiplication. b. Explaining why multiplying a given number by a fraction greater than 1 results in a product greater than the given number (recognizing multiplication by whole numbers greater than 1 as a familiar case); explaining why multiplying a given number by a fraction less than 1 results in a product smaller than the given number; and relating the principle of fraction equivalence a/b = (n × a)/(n × b) to the effect of multiplying a/b by 1.",
+          "sourcePage": 107,
+          "practice": "Use a worked example aligned to KY.5.NF.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NF.6",
+          "code": "KY.5.NF.6",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Solve real world problems involving multiplication of fractions and mixed numbers",
+          "statement": "Solve real world problems involving multiplication of fractions and mixed numbers.",
+          "sourcePage": 108,
+          "practice": "Use a worked example aligned to KY.5.NF.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.NF.7",
+          "code": "KY.5.NF.7",
+          "domain": "Numbers and Operations: Fractions",
+          "name": "Apply and extend previous understandings of division to divide unit fractions by whole numbers and whole numbers by unit fractions",
+          "statement": "Apply and extend previous understandings of division to divide unit fractions by whole numbers and whole numbers by unit fractions. a. Interpret division of a unit fraction by a non-zero whole number and compute such quotients. b. Interpret division of a whole number by a unit fraction and compute such quotients. c. Solve real world problems involving division of unit fractions by non-zero whole numbers and division of whole numbers by unit fractions.",
+          "sourcePage": 108,
+          "practice": "Use a worked example aligned to KY.5.NF.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.MD.1",
+          "code": "KY.5.MD.1",
+          "domain": "Measurement and Data",
+          "name": "Convert among different size measurement units (mass, weight, liquid volume, length, time) within one system of units (metric system, U.S. standard system and time)",
+          "statement": "Convert among different size measurement units (mass, weight, liquid volume, length, time) within one system of units (metric system, U.S. standard system and time).",
+          "sourcePage": 110,
+          "practice": "Use a worked example aligned to KY.5.MD.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.MD.2",
+          "code": "KY.5.MD.2",
+          "domain": "Measurement and Data",
+          "name": "Identify and gather data for statistical questions focused on both categorical and numerical data",
+          "statement": "Identify and gather data for statistical questions focused on both categorical and numerical data. Select an appropriate data display (bar graph, pictograph, dot plot). Make observations from the graph about the questions posed.",
+          "sourcePage": 111,
+          "practice": "Use a worked example aligned to KY.5.MD.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.MD.3",
+          "code": "KY.5.MD.3",
+          "domain": "Measurement and Data",
+          "name": "Recognize volume as an attribute of solid figures and understand concepts of volume measurement",
+          "statement": "Recognize volume as an attribute of solid figures and understand concepts of volume measurement. a. A cube with side length 1 unit, called a “unit cube,” is said to have “one cubic unit” of volume and can be used to measure volume. b. A solid figure which can be packed without gaps or overlaps using n unit cubes is said to have a volume of n cubic units.",
+          "sourcePage": 112,
+          "practice": "Use a worked example aligned to KY.5.MD.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.MD.4",
+          "code": "KY.5.MD.4",
+          "domain": "Measurement and Data",
+          "name": "Measure volumes by counting unit cubic cm, cubic in, cubic ft. and improvised units",
+          "statement": "Measure volumes by counting unit cubic cm, cubic in, cubic ft. and improvised units.",
+          "sourcePage": 112,
+          "practice": "Use a worked example aligned to KY.5.MD.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.MD.5",
+          "code": "KY.5.MD.5",
+          "domain": "Measurement and Data",
+          "name": "Relate volume to the operations of multiplication and addition and solve real world and mathematical problems involving volume",
+          "statement": "Relate volume to the operations of multiplication and addition and solve real world and mathematical problems involving volume. a. Find the volume of a right rectangular prism with whole- number side lengths by packing it with unit cubes and show that the volume is the same as would be found by multiplying the edge lengths, equivalently by multiplying the height by the area of the base. Represent threefold whole-number products as volumes. b. Apply the formulas V= l x w x h and V = B x h for rectangular prisms with whole-number edge lengths in the context of solving real world and mathematical problems. c. Recognize volume as additive. Find volumes of solid figures composed of two non-overlapping right rectangular prisms by For example, students determine the volume of concrete needed to build the steps in the diagram below.",
+          "sourcePage": 112,
+          "practice": "Use a worked example aligned to KY.5.MD.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.G.1",
+          "code": "KY.5.G.1",
+          "domain": "Geometry",
+          "name": "Use a pair perpendicular number lines, called axes, to define a coordinate system, with the intersection of the lines (the origin) arranged to coincide with the 0 on each line and a given point in...",
+          "statement": "Use a pair perpendicular number lines, called axes, to define a coordinate system, with the intersection of the lines (the origin) arranged to coincide with the 0 on each line and a given point in the plane located by using an ordered pair of numbers, called its coordinates. Understand that the first number indicates how far to travel from the origin in the direction of one axis and the second number indicates how far to travel in the direction of the second.",
+          "sourcePage": 114,
+          "practice": "Use a worked example aligned to KY.5.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.G.2",
+          "code": "KY.5.G.2",
+          "domain": "Geometry",
+          "name": "Represent real world and mathematical problems by graphing points in the first quadrant of the coordinate plane and interpret coordinate values of points in the context of the situation",
+          "statement": "Represent real world and mathematical problems by graphing points in the first quadrant of the coordinate plane and interpret coordinate values of points in the context of the situation.",
+          "sourcePage": 114,
+          "practice": "Use a worked example aligned to KY.5.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.G.3",
+          "code": "KY.5.G.3",
+          "domain": "Geometry",
+          "name": "Understand that attributes belonging to a category of two- dimensional figures also belong to all subcategories of that category",
+          "statement": "Understand that attributes belonging to a category of two- dimensional figures also belong to all subcategories of that category.",
+          "sourcePage": 115,
+          "practice": "Use a worked example aligned to KY.5.G.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "5.G.4",
+          "code": "KY.5.G.4",
+          "domain": "Geometry",
+          "name": "Classify two-dimensional figures in a hierarchy based on properties",
+          "statement": "Classify two-dimensional figures in a hierarchy based on properties.",
+          "sourcePage": 115,
+          "practice": "Use a worked example aligned to KY.5.G.4, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Grade 6",
+      "skills": [
+        {
+          "id": "6.RP.1",
+          "code": "KY.6.RP.1",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Understand the concept of a ratio and use ratio language to describe a ratio relationship between two quantities",
+          "statement": "Understand the concept of a ratio and use ratio language to describe a ratio relationship between two quantities.",
+          "sourcePage": 118,
+          "practice": "Use a worked example aligned to KY.6.RP.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.RP.2",
+          "code": "KY.6.RP.2",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Understand the concept of a unit rate a/b associated with a ratio a:b with B ≠ 0 and use rate language in the context of a ratio relationship",
+          "statement": "Understand the concept of a unit rate a/b associated with a ratio a:b with B ≠ 0 and use rate language in the context of a ratio relationship.",
+          "sourcePage": 118,
+          "practice": "Use a worked example aligned to KY.6.RP.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.RP.3",
+          "code": "KY.6.RP.3",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Use ratio and rate reasoning to solve real-world and mathematical problems",
+          "statement": "Use ratio and rate reasoning to solve real-world and mathematical problems. a. Make tables of equivalent ratios relating quantities with whole- number measurements, find missing values in the tables and plot the pairs of values on the coordinate plane. Use tables to compare ratios. b. Solve rate problems including those involving unit pricing and constant speed. c. Use ratio reasoning to convert measurement units; manipulate and transform units appropriately when multiplying or dividing quantities.",
+          "sourcePage": 118,
+          "practice": "Label quantities and units, then use equivalent ratios or unit rates to solve problems.",
+          "sample": {
+            "prompt": "A car travels 180 miles in 3 hours at a constant rate. How many miles does it travel per hour?",
+            "answer": "60 miles per hour",
+            "steps": [
+              "Find the unit rate by dividing miles by hours: 180 ÷ 3.",
+              "The unit rate is 60 miles per hour."
+            ]
+          }
+        },
+        {
+          "id": "6.NS.1",
+          "code": "KY.6.NS.1",
+          "domain": "The Number System",
+          "name": "Interpret and compute quotients of fractions and solve word problems involving division of fractions by fractions",
+          "statement": "Interpret and compute quotients of fractions and solve word problems involving division of fractions by fractions.",
+          "sourcePage": 120,
+          "practice": "Use a worked example aligned to KY.6.NS.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.2",
+          "code": "KY.6.NS.2",
+          "domain": "The Number System",
+          "name": "Fluently divide multi-digit numbers using an algorithm",
+          "statement": "Fluently divide multi-digit numbers using an algorithm. a. Convert a rational number to a decimal using long division. b. Know that the decimal form of a rational number terminates in 0s or eventually repeats.",
+          "sourcePage": 121,
+          "practice": "Use a worked example aligned to KY.6.NS.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.3",
+          "code": "KY.6.NS.3",
+          "domain": "The Number System",
+          "name": "Fluently add, subtract, multiply and divide multi-digit decimals using an algorithm for each operation",
+          "statement": "Fluently add, subtract, multiply and divide multi-digit decimals using an algorithm for each operation.",
+          "sourcePage": 121,
+          "practice": "Use a worked example aligned to KY.6.NS.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.4",
+          "code": "KY.6.NS.4",
+          "domain": "The Number System",
+          "name": "Use the distributive property to express a sum of two whole numbers 1 – 100 with a common factor as a multiple of a sum of two whole numbers with no common factor",
+          "statement": "Use the distributive property to express a sum of two whole numbers 1 – 100 with a common factor as a multiple of a sum of two whole numbers with no common factor.",
+          "sourcePage": 121,
+          "practice": "Use a worked example aligned to KY.6.NS.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.5",
+          "code": "KY.6.NS.5",
+          "domain": "The Number System",
+          "name": "Understand that positive and negative numbers are used together to describe quantities having opposite directions or values; use positive and negative numbers to represent quantities in real-...",
+          "statement": "Understand that positive and negative numbers are used together to describe quantities having opposite directions or values; use positive and negative numbers to represent quantities in real- world contexts, explaining the meaning of 0 in each situation.",
+          "sourcePage": 123,
+          "practice": "Use a worked example aligned to KY.6.NS.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.6",
+          "code": "KY.6.NS.6",
+          "domain": "The Number System",
+          "name": "Understand a rational number as a point on the number line",
+          "statement": "Understand a rational number as a point on the number line. Extend number line diagrams and coordinate axes, using appropriate range and intervals, to represent points on the line and in the plane, that include negative numbers and coordinates. a. Recognize opposite signs of numbers as indicating locations on opposite sides of 0 on the number line; recognize 0 is its own opposite and the opposite of a positive number is a negative, and the opposite of a negative number is a positive, such as −(−3) = 3. b. Find and position integers and other rational numbers on a horizontal or vertical number line diagram; find and position pairs of integers and other rational numbers on a coordinate plane. c. Understand signs of numbers in ordered pairs as indicating locations in quadrants of the coordinate plane; recognize the similarity between whole numbers, their negative opposites and their positions on a number line, ordered pairs differ only by signs and their locations on one or both axes.",
+          "sourcePage": 123,
+          "practice": "Use a worked example aligned to KY.6.NS.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.7",
+          "code": "KY.6.NS.7",
+          "domain": "The Number System",
+          "name": "Understand ordering and absolute value of rational numbers",
+          "statement": "Understand ordering and absolute value of rational numbers. a. Interpret statements of inequality as statements about the relative position of two numbers on a number line diagram. b. Write, interpret and explain statements of order for rational numbers in real-world contexts. c. Understand the absolute value of a rational number as its distance from 0 on the number line; interpret absolute value as magnitude for a positive or negative quantity in a real-world situation. d. Distinguish comparisons of absolute value from statements about order.",
+          "sourcePage": 124,
+          "practice": "Use a worked example aligned to KY.6.NS.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.NS.8",
+          "code": "KY.6.NS.8",
+          "domain": "The Number System",
+          "name": "Solve real-world and mathematical problems by graphing points in all four quadrants of the coordinate plane",
+          "statement": "Solve real-world and mathematical problems by graphing points in all four quadrants of the coordinate plane. Include use of coordinates and absolute value to find distances between points with the same first coordinate or the same second coordinate.",
+          "sourcePage": 124,
+          "practice": "Use a worked example aligned to KY.6.NS.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.1",
+          "code": "KY.6.EE.1",
+          "domain": "Expressions and Equations",
+          "name": "Write and evaluate numerical expressions involving whole- number exponents",
+          "statement": "Write and evaluate numerical expressions involving whole- number exponents.",
+          "sourcePage": 125,
+          "practice": "Use a worked example aligned to KY.6.EE.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.2",
+          "code": "KY.6.EE.2",
+          "domain": "Expressions and Equations",
+          "name": "Write, read and evaluate expressions in which letters stand for numbers",
+          "statement": "Write, read and evaluate expressions in which letters stand for numbers. a. Write expressions that record operations with numbers and with letters standing for numbers. b. Identify parts of an expression using mathematical terms (sums, term, product, factor, quotient, coefficient); view one or more parts of an expression in a single entity. c. Evaluate expressions for specific values of their variables, including values that are non-negative rational numbers. Include expressions that arise from formulas used in real-world problems. Perform arithmetic operations, including whole-number exponents, in the conventional order when there are no parentheses to specify a particular order (Order of Operations).",
+          "sourcePage": 125,
+          "practice": "Use a worked example aligned to KY.6.EE.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.3",
+          "code": "KY.6.EE.3",
+          "domain": "Expressions and Equations",
+          "name": "Apply the properties of operations to generate equivalent expressions",
+          "statement": "Apply the properties of operations to generate equivalent expressions.",
+          "sourcePage": 125,
+          "practice": "Use a worked example aligned to KY.6.EE.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.4",
+          "code": "KY.6.EE.4",
+          "domain": "Expressions and Equations",
+          "name": "Identify when two expressions are equivalent when the two expressions name the same number regardless of which value is substituted into them",
+          "statement": "Identify when two expressions are equivalent when the two expressions name the same number regardless of which value is substituted into them.",
+          "sourcePage": 126,
+          "practice": "Use a worked example aligned to KY.6.EE.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.5",
+          "code": "KY.6.EE.5",
+          "domain": "Expressions and Equations",
+          "name": "Understand solving an equation or inequality as a process of answering a question: which values from a specified set, if any, make the equation or inequality true? Use substitution to determine...",
+          "statement": "Understand solving an equation or inequality as a process of answering a question: which values from a specified set, if any, make the equation or inequality true? Use substitution to determine whether a given number in a specified set makes an equation or inequality true.",
+          "sourcePage": 127,
+          "practice": "Use a worked example aligned to KY.6.EE.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.6",
+          "code": "KY.6.EE.6",
+          "domain": "Expressions and Equations",
+          "name": "Use variables to represent numbers and write expressions when solving a real-world or mathematical problem; understand that a variable can represent an unknown number, or depending on the purpose...",
+          "statement": "Use variables to represent numbers and write expressions when solving a real-world or mathematical problem; understand that a variable can represent an unknown number, or depending on the purpose at hand, any number in a specified set.",
+          "sourcePage": 127,
+          "practice": "Use a worked example aligned to KY.6.EE.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.7",
+          "code": "KY.6.EE.7",
+          "domain": "Expressions and Equations",
+          "name": "Solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q for cases in which p, q and x are all nonnegative rational numbers",
+          "statement": "Solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q for cases in which p, q and x are all nonnegative rational numbers.",
+          "sourcePage": 127,
+          "practice": "Translate each part of a situation into an equation or inequality, then check the solution in context.",
+          "sample": {
+            "prompt": "A school has 42 books to place equally on 6 shelves. How many books go on each shelf?",
+            "answer": "7",
+            "steps": [
+              "Let b be the number of books on each shelf. Write 6b = 42.",
+              "Divide both sides by 6: b = 7.",
+              "Check: 6 ? 7 = 42."
+            ]
+          }
+        },
+        {
+          "id": "6.EE.8",
+          "code": "KY.6.EE.8",
+          "domain": "Expressions and Equations",
+          "name": "Write an inequality of the form 𝑥𝑥 > 𝑐𝑐, 𝑥𝑥 < 𝑐𝑐, 𝑥𝑥 ≥ 𝑐𝑐, or 𝑥𝑥 ≤ 𝑐𝑐 to represent a constraint or condition in a real-world or mathematical problem",
+          "statement": "Write an inequality of the form 𝑥𝑥 > 𝑐𝑐, 𝑥𝑥 < 𝑐𝑐, 𝑥𝑥 ≥ 𝑐𝑐, or 𝑥𝑥 ≤ 𝑐𝑐 to represent a constraint or condition in a real-world or mathematical problem. Recognize that inequalities of these forms have infinitely many solutions; represent solutions of such inequalities on vertical and horizontal number lines.",
+          "sourcePage": 127,
+          "practice": "Use a worked example aligned to KY.6.EE.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.EE.9",
+          "code": "KY.6.EE.9",
+          "domain": "Expressions and Equations",
+          "name": "Use variables to represent two quantities in a real-world problem that changes in relationship to one another",
+          "statement": "Use variables to represent two quantities in a real-world problem that changes in relationship to one another; a. Appropriately recognize one quantity as the dependent variable and the other as the independent variable. b. Write an equation to express one quantity, thought of as the dependent variable, in terms of the other quantity, thought of as the independent variable. c. Analyze the relationship between the dependent and independent variables using graphs and tables and relate these to the question.",
+          "sourcePage": 129,
+          "practice": "Use a worked example aligned to KY.6.EE.9, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.G.1",
+          "code": "KY.6.G.1",
+          "domain": "Geometry",
+          "name": "Find the area of right triangles, other triangles, special quadrilaterals and polygons by composing into rectangles or decomposing into triangles and quadrilaterals; apply these techniques in the...",
+          "statement": "Find the area of right triangles, other triangles, special quadrilaterals and polygons by composing into rectangles or decomposing into triangles and quadrilaterals; apply these techniques in the context of solving real-world and mathematical problems.",
+          "sourcePage": 130,
+          "practice": "Use a worked example aligned to KY.6.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.G.2",
+          "code": "KY.6.G.2",
+          "domain": "Geometry",
+          "name": "Find the volume of a right rectangular prism with rational number edge lengths",
+          "statement": "Find the volume of a right rectangular prism with rational number edge lengths. Apply the formulas V = lwh and V = Bh to find volumes of right rectangular prisms with rational number edge lengths in the context of solving real-world and mathematical problems.",
+          "sourcePage": 130,
+          "practice": "Use a worked example aligned to KY.6.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.G.3",
+          "code": "KY.6.G.3",
+          "domain": "Geometry",
+          "name": "Draw polygons in the coordinate plane given coordinates for the vertices; use coordinates to find the length of a side joining points with the same first coordinate or the same second coordinate",
+          "statement": "Draw polygons in the coordinate plane given coordinates for the vertices; use coordinates to find the length of a side joining points with the same first coordinate or the same second coordinate. Apply these techniques in the context of solving real-world and mathematical problems.",
+          "sourcePage": 130,
+          "practice": "Use a worked example aligned to KY.6.G.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.G.4",
+          "code": "KY.6.G.4",
+          "domain": "Geometry",
+          "name": "Classify three-dimensional figures including cubes, prisms, pyramids, cones and spheres",
+          "statement": "Classify three-dimensional figures including cubes, prisms, pyramids, cones and spheres.",
+          "sourcePage": 130,
+          "practice": "Use a worked example aligned to KY.6.G.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.0",
+          "code": "KY.6.SP.0",
+          "domain": "Statistics and Probability",
+          "name": "Apply the four-step investigative process for statistical reasoning",
+          "statement": "Apply the four-step investigative process for statistical reasoning. a. Formulate Questions: Formulate a statistical question as one that anticipates variability and can be answered with data. b. Collect Data: Design and use a plan to collect appropriate data to answer a statistical question. c. Analyze Data: Select appropriate graphical methods and numerical measures to analyze data by displaying variability within a group, comparing individual to individual and comparing individual to group. d. Interpret Results: Draw logical conclusions and make generalizations from the data based on the original question.",
+          "sourcePage": 133,
+          "practice": "Use a worked example aligned to KY.6.SP.0, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.1",
+          "code": "KY.6.SP.1",
+          "domain": "Statistics and Probability",
+          "name": "Recognize a statistical question as one that anticipates variability in the data related to the question and accounts for it in the answers",
+          "statement": "Recognize a statistical question as one that anticipates variability in the data related to the question and accounts for it in the answers.",
+          "sourcePage": 134,
+          "practice": "Use a worked example aligned to KY.6.SP.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.2",
+          "code": "KY.6.SP.2",
+          "domain": "Statistics and Probability",
+          "name": "Understand that a set of numerical data collected to answer a statistical question has a distribution which can be described by its center, spread and overall shape",
+          "statement": "Understand that a set of numerical data collected to answer a statistical question has a distribution which can be described by its center, spread and overall shape.",
+          "sourcePage": 134,
+          "practice": "Use a worked example aligned to KY.6.SP.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.3",
+          "code": "KY.6.SP.3",
+          "domain": "Statistics and Probability",
+          "name": "Recognize that a measure of center for a numerical data set summarizes all of its values with a single number to describe a typical value, while a measure of variation describes how the values in...",
+          "statement": "Recognize that a measure of center for a numerical data set summarizes all of its values with a single number to describe a typical value, while a measure of variation describes how the values in the distribution vary.",
+          "sourcePage": 134,
+          "practice": "Use a worked example aligned to KY.6.SP.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.4",
+          "code": "KY.6.SP.4",
+          "domain": "Statistics and Probability",
+          "name": "Display the distribution of numerical data in plots on a number line, including dot plots, histograms and box plots",
+          "statement": "Display the distribution of numerical data in plots on a number line, including dot plots, histograms and box plots.",
+          "sourcePage": 135,
+          "practice": "Use a worked example aligned to KY.6.SP.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "6.SP.5",
+          "code": "KY.6.SP.5",
+          "domain": "Statistics and Probability",
+          "name": "Summarize numerical data sets in relation to their context, such as by:",
+          "statement": "Summarize numerical data sets in relation to their context, such as by: a. Reporting the number of observations. b. Describing the nature of the attribute under investigation, including how it was measured and its units of measurement. c. Determining quantitative measures of center (median and/or mean) to describe distribution of numerical data. d. Describing distributions of numerical data qualitatively relating to shape (using terms such as cluster, mode(s), gap, symmetric, uniform, skewed-left, skewed-right and the presence of outliers) and quantitatively relating to spread/variability (using terms such as range and interquartile range). e. Relating the choice of measures of center and variability to the shape of the data distribution.",
+          "sourcePage": 135,
+          "practice": "Use a worked example aligned to KY.6.SP.5, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Grade 7",
+      "skills": [
+        {
+          "id": "7.RP.1",
+          "code": "KY.7.RP.1",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Compute unit rates associated with ratios of fractions, including ratios of lengths, areas and other quantities measured in like or different units",
+          "statement": "Compute unit rates associated with ratios of fractions, including ratios of lengths, areas and other quantities measured in like or different units.",
+          "sourcePage": 138,
+          "practice": "Use a worked example aligned to KY.7.RP.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.RP.2",
+          "code": "KY.7.RP.2",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Recognize and represent proportional relationships between quantities",
+          "statement": "Recognize and represent proportional relationships between quantities. a. Decide whether two quantities represent a proportional relationship. b. Identify the constant of proportionality (unit rate) in tables, graphs, equations, diagrams and verbal descriptions of proportional relationships. c. Represent proportional relationships by equations. d. Explain what a point (x, y) on the graph of a proportional relationship means in terms of the situation, with special attention to the points (0, 0) and (1, r) where r is the unit rate.",
+          "sourcePage": 138,
+          "practice": "Find and compare unit rates, and represent proportional relationships with tables, graphs, and equations.",
+          "sample": {
+            "prompt": "Four pounds of apples cost $10. At this rate, what do 7 pounds cost?",
+            "answer": "$17.50",
+            "steps": [
+              "Find the unit price: $10 ÷ 4 = $2.50 per pound.",
+              "Multiply by 7 pounds: 7 × $2.50 = $17.50."
+            ]
+          }
+        },
+        {
+          "id": "7.RP.3",
+          "code": "KY.7.RP.3",
+          "domain": "Ratios and Proportional Relationships",
+          "name": "Use percents to solve mathematical and real-world problems",
+          "statement": "Use percents to solve mathematical and real-world problems. a. Find a percent of a quantity as a rate per 100; solve problems involving finding the whole, a part and a percent, given two of these. b. Use proportional relationships to solve multistep ratio and percent problems.",
+          "sourcePage": 139,
+          "practice": "Use a worked example aligned to KY.7.RP.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.NS.1",
+          "code": "KY.7.NS.1",
+          "domain": "The Number System",
+          "name": "Apply and extend previous understandings of addition and subtraction to add and subtract rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram",
+          "statement": "Apply and extend previous understandings of addition and subtraction to add and subtract rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram. a. Describe situations in which opposite quantities combine to make 0. b. Understand 𝑝𝑝 + 𝑞𝑞 as the number located a distance |𝑞𝑞| from p, in the positive or negative direction depending on whether q is positive or negative. Show that a number and its opposite have a sum of 0 (are additive inverses). Interpret sums of rational numbers by describing real-world contexts. c. Understand subtraction of rational numbers as adding the additive inverse, 𝑝𝑝 – 𝑞𝑞 = 𝑝𝑝 + (– 𝑞𝑞). Show that the distance between two rational numbers on the number line is the absolute value of their difference and apply this principle in real-world contexts. d. Apply properties of operations as strategies to add and subtract rational numbers.",
+          "sourcePage": 140,
+          "practice": "Use a worked example aligned to KY.7.NS.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.NS.2",
+          "code": "KY.7.NS.2",
+          "domain": "The Number System",
+          "name": "Apply and extend previous understandings of multiplication and division and of fractions to multiply and divide rational numbers",
+          "statement": "Apply and extend previous understandings of multiplication and division and of fractions to multiply and divide rational numbers. a. Understand that multiplication is extended from fractions to rational numbers by requiring that operations continue to satisfy the properties of operations, particularly the distributive property, leading to products such as (–1)(–1) = 1 and the rules for multiplying signed numbers. Interpret products of rational numbers by describing real-world contexts. b. Understand that integers can be divided, provided that the divisor is not zero and every quotient of integers (with non-zero divisor) is a rational number. If p and q are integers, then –(p/q) = (–p)/q = p/(–q). Interpret quotients of rational numbers by describing real-world contexts. c. Apply properties of operations as strategies to multiply and divide rational numbers.",
+          "sourcePage": 140,
+          "practice": "Use a worked example aligned to KY.7.NS.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.NS.3",
+          "code": "KY.7.NS.3",
+          "domain": "The Number System",
+          "name": "Solve real-world and mathematical problems involving the four operations with rational numbers",
+          "statement": "Solve real-world and mathematical problems involving the four operations with rational numbers.",
+          "sourcePage": 141,
+          "practice": "Use a worked example aligned to KY.7.NS.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.EE.1",
+          "code": "KY.7.EE.1",
+          "domain": "Expressions and Equations",
+          "name": "Apply properties of operations as strategies to add, subtract, factor and expand linear expressions with rational coefficients",
+          "statement": "Apply properties of operations as strategies to add, subtract, factor and expand linear expressions with rational coefficients.",
+          "sourcePage": 142,
+          "practice": "Use a worked example aligned to KY.7.EE.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.EE.2",
+          "code": "KY.7.EE.2",
+          "domain": "Expressions and Equations",
+          "name": "Understand that rewriting an expression in different forms in a problem context can clarify the problem and how the quantities in it are related",
+          "statement": "Understand that rewriting an expression in different forms in a problem context can clarify the problem and how the quantities in it are related.",
+          "sourcePage": 142,
+          "practice": "Use a worked example aligned to KY.7.EE.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.EE.3",
+          "code": "KY.7.EE.3",
+          "domain": "Expressions and Equations",
+          "name": "Solve real-life and mathematical problems posed with positive and negative rational numbers in any form, using tools strategically",
+          "statement": "Solve real-life and mathematical problems posed with positive and negative rational numbers in any form, using tools strategically. Apply properties of operations to calculate with numbers in any form; convert between forms as appropriate; and assess the reasonableness of answers using mental computation and estimation strategies.",
+          "sourcePage": 143,
+          "practice": "Use a worked example aligned to KY.7.EE.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.EE.4",
+          "code": "KY.7.EE.4",
+          "domain": "Expressions and Equations",
+          "name": "Use variables to represent quantities in a real-world or mathematical problem and construct equations and inequalities to solve problems by reasoning about the quantities",
+          "statement": "Use variables to represent quantities in a real-world or mathematical problem and construct equations and inequalities to solve problems by reasoning about the quantities. a. Solve word problems leading to equations of the form 𝑝𝑝𝑥𝑥 + 𝑞𝑞 = 𝑟𝑟 and 𝑝𝑝(𝑥𝑥 + 𝑞𝑞) = 𝑟𝑟, where p, q and r are specific rational numbers. Solve equations of these forms. Graph the solution set of the equality and interpret it in context of the problem. b. Solve word problems leading to inequalities of the form 𝑝𝑝𝑥𝑥 + 𝑞𝑞 > 𝑟𝑟, 𝑝𝑝𝑥𝑥 + 𝑞𝑞 < 𝑟𝑟, 𝑝𝑝𝑥𝑥 + 𝑞𝑞 ≥ 𝑟𝑟, 𝑝𝑝𝑥𝑥 + 𝑞𝑞 ≤ 𝑟𝑟; where p, q and r are specific rational numbers. Graph the solution set of the inequality and interpret it in context of the problem.",
+          "sourcePage": 143,
+          "practice": "Define a variable, write an equation from the situation, and verify the solution in the original context.",
+          "sample": {
+            "prompt": "A gym charges a $12 sign-up fee plus $8 per visit. If the total is $52, how many visits were made?",
+            "answer": "5",
+            "steps": [
+              "Let v be the number of visits. Write 12 + 8v = 52.",
+              "Subtract 12: 8v = 40.",
+              "Divide by 8: v = 5 visits."
+            ]
+          }
+        },
+        {
+          "id": "7.G.1",
+          "code": "KY.7.G.1",
+          "domain": "Geometry",
+          "name": "Solve problems involving scale drawings of geometric figures, including computing actual lengths and areas from a scale drawing and reproducing a scale drawing at a different scale",
+          "statement": "Solve problems involving scale drawings of geometric figures, including computing actual lengths and areas from a scale drawing and reproducing a scale drawing at a different scale.",
+          "sourcePage": 145,
+          "practice": "Use a worked example aligned to KY.7.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.G.2",
+          "code": "KY.7.G.2",
+          "domain": "Geometry",
+          "name": "Draw (freehand, with ruler and protractor and with technology) geometric shapes with given conditions",
+          "statement": "Draw (freehand, with ruler and protractor and with technology) geometric shapes with given conditions. Focus on constructing triangles from three measures of angles or sides, noticing when the conditions determine a unique triangle, more than one triangle, or no triangle.",
+          "sourcePage": 145,
+          "practice": "Use a worked example aligned to KY.7.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.G.3",
+          "code": "KY.7.G.3",
+          "domain": "Geometry",
+          "name": "Describe the two-dimensional figures that result from slicing three-dimensional figures, as in plane sections of right rectangular prisms and right rectangular pyramids",
+          "statement": "Describe the two-dimensional figures that result from slicing three-dimensional figures, as in plane sections of right rectangular prisms and right rectangular pyramids.",
+          "sourcePage": 145,
+          "practice": "Use a worked example aligned to KY.7.G.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.G.4",
+          "code": "KY.7.G.4",
+          "domain": "Geometry",
+          "name": "Use formulas for area and circumference of circles and their relationships",
+          "statement": "Use formulas for area and circumference of circles and their relationships. a. Apply the formulas for the area and circumference of a circle to solve real-world and mathematical problems. b. Explore and understand the relationship between the radius, diameter, circumference and area of a circle.",
+          "sourcePage": 147,
+          "practice": "Use a worked example aligned to KY.7.G.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.G.5",
+          "code": "KY.7.G.5",
+          "domain": "Geometry",
+          "name": "Apply properties of supplementary, complementary, vertical and adjacent angles in a multi-step problem to write and solve simple equations for an unknown angle in a figure",
+          "statement": "Apply properties of supplementary, complementary, vertical and adjacent angles in a multi-step problem to write and solve simple equations for an unknown angle in a figure.",
+          "sourcePage": 147,
+          "practice": "Use a worked example aligned to KY.7.G.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.G.6",
+          "code": "KY.7.G.6",
+          "domain": "Geometry",
+          "name": "Solve problems involving area of two-dimensional objects and surface area and volume of three-dimensional objects",
+          "statement": "Solve problems involving area of two-dimensional objects and surface area and volume of three-dimensional objects. a. Solve real-world and mathematical problems involving area of two-dimensional objects composed of triangles, quadrilaterals and other polygons. b. Solve real-world and mathematical problems involving volume and surface area, using nets as needed, of three-dimensional objects including cubes, pyramids and right prisms.",
+          "sourcePage": 147,
+          "practice": "Use a worked example aligned to KY.7.G.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.0",
+          "code": "KY.7.SP.0",
+          "domain": "Statistics and Probability",
+          "name": "Create displays, including circle graphs (pie charts), scaled pictographs and bar graphs, to compare and analyze distributions of categorical data from both matching and different-sized samples",
+          "statement": "Create displays, including circle graphs (pie charts), scaled pictographs and bar graphs, to compare and analyze distributions of categorical data from both matching and different-sized samples.",
+          "sourcePage": 149,
+          "practice": "Use a worked example aligned to KY.7.SP.0, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.1",
+          "code": "KY.7.SP.1",
+          "domain": "Statistics and Probability",
+          "name": "Understand that statistics can be used to gain information about a population by examining a sample of the population; generalizations about a population from a sample are valid only if the sample...",
+          "statement": "Understand that statistics can be used to gain information about a population by examining a sample of the population; generalizations about a population from a sample are valid only if the sample is representative of that population. Understand that random Recognize what makes a valid and non-valid sample of a population. Recognize the size of the sample holds importance to the accuracy of the sample.",
+          "sourcePage": 149,
+          "practice": "Use a worked example aligned to KY.7.SP.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.2",
+          "code": "KY.7.SP.2",
+          "domain": "Statistics and Probability",
+          "name": "Use data from a random sample to draw inferences about a population with an unknown characteristic of interest",
+          "statement": "Use data from a random sample to draw inferences about a population with an unknown characteristic of interest. a. Generate multiple samples of categorical data of the same size to gauge the variation in estimates or predictions. b. Generate multiple samples (or simulated samples) of numerical data to gauge the variation in estimates or predictions. c. Gauge how far off an estimate or prediction might be related to a population character of interest.",
+          "sourcePage": 150,
+          "practice": "Use a worked example aligned to KY.7.SP.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.3",
+          "code": "KY.7.SP.3",
+          "domain": "Statistics and Probability",
+          "name": "Describe the degree of visual overlap (and separation) from the graphical representations of two numerical data distributions (box plots, dot plots) with similar variabilities with similar...",
+          "statement": "Describe the degree of visual overlap (and separation) from the graphical representations of two numerical data distributions (box plots, dot plots) with similar variabilities with similar contexts (same variable), measuring the difference between the centers (medians or means) by expressing this difference as a multiple of a measure of variability (interquartile range when comparing medians or the mean absolute deviation when comparing means).",
+          "sourcePage": 151,
+          "practice": "Use a worked example aligned to KY.7.SP.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.4",
+          "code": "KY.7.SP.4",
+          "domain": "Statistics and Probability",
+          "name": "Calculate and use measures of center (mean and median) and measures of variability (interquartile range when comparing medians and mean absolute deviation when comparing means) for numerical data...",
+          "statement": "Calculate and use measures of center (mean and median) and measures of variability (interquartile range when comparing medians and mean absolute deviation when comparing means) for numerical data from random samples to draw informal comparative inferences about two populations.",
+          "sourcePage": 151,
+          "practice": "Use a worked example aligned to KY.7.SP.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.5",
+          "code": "KY.7.SP.5",
+          "domain": "Statistics and Probability",
+          "name": "Describe the probability of a chance event is a number between 0 and 1, which tells how likely the event is, from impossible (0) to certain (1)",
+          "statement": "Describe the probability of a chance event is a number between 0 and 1, which tells how likely the event is, from impossible (0) to certain (1). A probability near 0 indicates an unlikely event, a probability around 1/2 indicates an event that is neither unlikely nor likely and a probability near 1 indicates a likely event.",
+          "sourcePage": 152,
+          "practice": "Use a worked example aligned to KY.7.SP.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.6",
+          "code": "KY.7.SP.6",
+          "domain": "Statistics and Probability",
+          "name": "Approximate the probability of a chance event by collecting data on the chance process that produces it and observing its long-run relative frequency and predict the approximate relative frequency...",
+          "statement": "Approximate the probability of a chance event by collecting data on the chance process that produces it and observing its long-run relative frequency and predict the approximate relative frequency given the probability.",
+          "sourcePage": 152,
+          "practice": "Use a worked example aligned to KY.7.SP.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.7",
+          "code": "KY.7.SP.7",
+          "domain": "Statistics and Probability",
+          "name": "Develop a probability model and use it to find probabilities of events",
+          "statement": "Develop a probability model and use it to find probabilities of events. Compare probabilities from a model to observed frequencies; if the agreement is not good, explain possible sources of the discrepancy. a. Develop a uniform probability model by assigning equal probability to all outcomes and use the model to determine probabilities of events. b. Develop a probability model (which may not be uniform) by observing frequencies in data generated from a chance process.",
+          "sourcePage": 152,
+          "practice": "Use a worked example aligned to KY.7.SP.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "7.SP.8",
+          "code": "KY.7.SP.8",
+          "domain": "Statistics and Probability",
+          "name": "Find probabilities of compound events using organized lists, tables, tree diagrams and simulation",
+          "statement": "Find probabilities of compound events using organized lists, tables, tree diagrams and simulation. a. Explain that the probability of a compound event is the fraction of outcomes in the sample space for which the compound event occurs. b. Represent sample spaces for compound events described in everyday language using methods such as organized lists, tables and tree diagrams. c. Design and use a simulation to generate frequencies for compound events.",
+          "sourcePage": 152,
+          "practice": "Use a worked example aligned to KY.7.SP.8, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Grade 8",
+      "skills": [
+        {
+          "id": "8.NS.1",
+          "code": "KY.8.NS.1",
+          "domain": "The Number System",
+          "name": "Understand informally that every number has a decimal expansion; the rational numbers are those with decimal expansions that terminate in 0s or eventually repeat",
+          "statement": "Understand informally that every number has a decimal expansion; the rational numbers are those with decimal expansions that terminate in 0s or eventually repeat. Know that other numbers are called irrational.",
+          "sourcePage": 155,
+          "practice": "Use a worked example aligned to KY.8.NS.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.NS.2",
+          "code": "KY.8.NS.2",
+          "domain": "The Number System",
+          "name": "Use rational approximations of irrational numbers to compare the size of irrational numbers, locate them approximately on a number line diagram and estimate the value of expressions",
+          "statement": "Use rational approximations of irrational numbers to compare the size of irrational numbers, locate them approximately on a number line diagram and estimate the value of expressions.",
+          "sourcePage": 155,
+          "practice": "Use a worked example aligned to KY.8.NS.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.1",
+          "code": "KY.8.EE.1",
+          "domain": "Expressions and Equations",
+          "name": "Know and apply the properties of integer exponents to generate equivalent numerical expressions",
+          "statement": "Know and apply the properties of integer exponents to generate equivalent numerical expressions.",
+          "sourcePage": 156,
+          "practice": "Use a worked example aligned to KY.8.EE.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.2",
+          "code": "KY.8.EE.2",
+          "domain": "Expressions and Equations",
+          "name": "Use square root and cube root symbols to represent solutions to equations of the form x2 = p and x3 = p, where p is a positive rational number",
+          "statement": "Use square root and cube root symbols to represent solutions to equations of the form x2 = p and x3 = p, where p is a positive rational number. Evaluate square roots of small perfect squares and cube roots of small perfect cubes. Know that perfect squares and perfect cubes are rational.",
+          "sourcePage": 156,
+          "practice": "Use a worked example aligned to KY.8.EE.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.3",
+          "code": "KY.8.EE.3",
+          "domain": "Expressions and Equations",
+          "name": "Use numbers expressed in the form of a single digit times an integer power of 10 (Scientific Notation) to estimate very large or very small quantities and express how many times larger or smaller...",
+          "statement": "Use numbers expressed in the form of a single digit times an integer power of 10 (Scientific Notation) to estimate very large or very small quantities and express how many times larger or smaller one is than the other.",
+          "sourcePage": 156,
+          "practice": "Use a worked example aligned to KY.8.EE.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.4",
+          "code": "KY.8.EE.4",
+          "domain": "Expressions and Equations",
+          "name": "Perform operations with numbers expressed in scientific notation, including problems where both decimal and scientific notation are used",
+          "statement": "Perform operations with numbers expressed in scientific notation, including problems where both decimal and scientific notation are used. Use scientific notation and choose units of appropriate size for measurements of very large or very small quantities. Interpret scientific notation that has been generated by technology.",
+          "sourcePage": 156,
+          "practice": "Use a worked example aligned to KY.8.EE.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.5",
+          "code": "KY.8.EE.5",
+          "domain": "Expressions and Equations",
+          "name": "Graph proportional relationships, interpreting the unit rate as the slope of the graph",
+          "statement": "Graph proportional relationships, interpreting the unit rate as the slope of the graph. Compare two different proportional relationships represented in different ways.",
+          "sourcePage": 158,
+          "practice": "Use a worked example aligned to KY.8.EE.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.6",
+          "code": "KY.8.EE.6",
+          "domain": "Expressions and Equations",
+          "name": "Use similar triangles to explain why the slope, m, is the same between any two distinct points on a non-vertical line in the coordinate plane; know the equation y = mx for a line through the...",
+          "statement": "Use similar triangles to explain why the slope, m, is the same between any two distinct points on a non-vertical line in the coordinate plane; know the equation y = mx for a line through the origin and the equation y = mx + b for a line intercepting the vertical axis at b.",
+          "sourcePage": 158,
+          "practice": "Use a worked example aligned to KY.8.EE.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.EE.7",
+          "code": "KY.8.EE.7",
+          "domain": "Expressions and Equations",
+          "name": "Solve linear equations in one variable",
+          "statement": "Solve linear equations in one variable. a. Give examples of linear equations in one variable with one solution, infinitely many solutions, or no solutions. Show which of these possibilities is the case by successively transforming the given equation into simpler forms, until an equivalent equation of the form 𝑥𝑥 = 𝑎𝑎, 𝑎𝑎 = 𝑎𝑎, or 𝑎𝑎 = b results (where a and b are different numbers). b. Solve linear equations with rational number coefficients, including equations whose solutions require expanding expressions using the distributive property and combining like terms.",
+          "sourcePage": 160,
+          "practice": "Use inverse operations to isolate the variable, and substitute the result to check the equation.",
+          "sample": {
+            "prompt": "Solve 3(x - 2) = 15.",
+            "answer": "x = 7",
+            "steps": [
+              "Divide both sides by 3: x - 2 = 5.",
+              "Add 2 to both sides: x = 7.",
+              "Check: 3(7 - 2) = 15."
+            ]
+          }
+        },
+        {
+          "id": "8.EE.8",
+          "code": "KY.8.EE.8",
+          "domain": "Expressions and Equations",
+          "name": "Analyze and solve a system of two linear equations",
+          "statement": "Analyze and solve a system of two linear equations. a. Understand that solutions to a system of two linear equations in two variables correspond to points of intersection of their graphs, because points of intersection satisfy both equations simultaneously; understand that a system of two linear equations may have one solution, no solution, or infinitely many solutions. b. Solve systems of two linear equations in two variables algebraically by using substitution where at least one equation contains at least one variable whose coefficient is 1 and by inspection for simple cases. c. Solve real-world and mathematical problems leading to two linear equations in two variables.",
+          "sourcePage": 160,
+          "practice": "Use a worked example aligned to KY.8.EE.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.F.1",
+          "code": "KY.8.F.1",
+          "domain": "Functions",
+          "name": "Understand that a function is a rule that assigns to each input exactly one output",
+          "statement": "Understand that a function is a rule that assigns to each input exactly one output. The graph of a function is the set of ordered pairs consisting of an input and the corresponding output.",
+          "sourcePage": 162,
+          "practice": "Use a worked example aligned to KY.8.F.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.F.2",
+          "code": "KY.8.F.2",
+          "domain": "Functions",
+          "name": "Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions)",
+          "statement": "Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions).",
+          "sourcePage": 162,
+          "practice": "Use a worked example aligned to KY.8.F.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.F.3",
+          "code": "KY.8.F.3",
+          "domain": "Functions",
+          "name": "Understand properties of linear functions",
+          "statement": "Understand properties of linear functions. a. Interpret the equation y = mx + b as defining a linear function, whose graph is a straight line. b. Identify and give examples of functions that are not linear.",
+          "sourcePage": 162,
+          "practice": "Use a worked example aligned to KY.8.F.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.F.4",
+          "code": "KY.8.F.4",
+          "domain": "Functions",
+          "name": "Construct a function to model a linear relationship between two quantities",
+          "statement": "Construct a function to model a linear relationship between two quantities. a. Determine the rate of change and initial value of the function from a description of a relationship or from two (x, y) values, including reading these from a table or from a graph. b. Interpret the rate of change and initial value of a linear function in terms of the situation it models and in terms of its graph or a table of values.",
+          "sourcePage": 163,
+          "practice": "Identify the initial value and rate of change, then use them to write and interpret a linear rule.",
+          "sample": {
+            "prompt": "A tank contains 12 liters of water and fills at 3 liters per minute. How much water is in the tank after 5 minutes?",
+            "answer": "27 liters",
+            "steps": [
+              "The starting amount is 12 liters and the rate is 3 liters per minute.",
+              "Model the amount with A = 12 + 3m.",
+              "At 5 minutes: A = 12 + 3(5) = 27 liters."
+            ]
+          }
+        },
+        {
+          "id": "8.F.5",
+          "code": "KY.8.F.5",
+          "domain": "Functions",
+          "name": "Use graphs to represent functions",
+          "statement": "Use graphs to represent functions. a. Describe qualitatively the functional relationship between two quantities by analyzing a graph. b. Sketch a graph that exhibits the qualitative features of a function that has been described verbally.",
+          "sourcePage": 163,
+          "practice": "Use a worked example aligned to KY.8.F.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.1",
+          "code": "KY.8.G.1",
+          "domain": "Geometry",
+          "name": "Verify experimentally the properties of rotations, reflections and translations: ● Lines are congruent to lines. ● Line segments are congruent to line segments of the same length. ● Angles are...",
+          "statement": "Verify experimentally the properties of rotations, reflections and translations: ● Lines are congruent to lines. ● Line segments are congruent to line segments of the same length. ● Angles are congruent to angles of the same measure. ● Parallel lines are congruent to parallel lines.",
+          "sourcePage": 164,
+          "practice": "Use a worked example aligned to KY.8.G.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.2",
+          "code": "KY.8.G.2",
+          "domain": "Geometry",
+          "name": "Understand that a two-dimensional figure is congruent to another if the second can be obtained from the first by a sequence of rotations, reflections and translations",
+          "statement": "Understand that a two-dimensional figure is congruent to another if the second can be obtained from the first by a sequence of rotations, reflections and translations. Given two congruent figures, describe a sequence that exhibits the congruence between them.",
+          "sourcePage": 164,
+          "practice": "Use a worked example aligned to KY.8.G.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.3",
+          "code": "KY.8.G.3",
+          "domain": "Geometry",
+          "name": "Describe the effect of dilations, translations, rotations and reflections on two-dimensional figures using coordinates",
+          "statement": "Describe the effect of dilations, translations, rotations and reflections on two-dimensional figures using coordinates.",
+          "sourcePage": 164,
+          "practice": "Use a worked example aligned to KY.8.G.3, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.4",
+          "code": "KY.8.G.4",
+          "domain": "Geometry",
+          "name": "Understand that a two-dimensional figure is similar to another if the second can be obtained from the first by a sequence of rotations, reflections, translations and dilations",
+          "statement": "Understand that a two-dimensional figure is similar to another if the second can be obtained from the first by a sequence of rotations, reflections, translations and dilations. Given two similar two- dimensional figures, describe a sequence that exhibits the similarity between them.",
+          "sourcePage": 164,
+          "practice": "Use a worked example aligned to KY.8.G.4, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.5",
+          "code": "KY.8.G.5",
+          "domain": "Geometry",
+          "name": "Use informal arguments to establish facts about the angle sum and exterior angle of triangles, about the angles created when parallel lines are cut by a transversal and the angle-angle criterion...",
+          "statement": "Use informal arguments to establish facts about the angle sum and exterior angle of triangles, about the angles created when parallel lines are cut by a transversal and the angle-angle criterion for similarity of triangles.",
+          "sourcePage": 165,
+          "practice": "Use a worked example aligned to KY.8.G.5, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.6",
+          "code": "KY.8.G.6",
+          "domain": "Geometry",
+          "name": "Explain a proof of the Pythagorean Theorem and its converse",
+          "statement": "Explain a proof of the Pythagorean Theorem and its converse.",
+          "sourcePage": 166,
+          "practice": "Use a worked example aligned to KY.8.G.6, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.7",
+          "code": "KY.8.G.7",
+          "domain": "Geometry",
+          "name": "Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world and mathematical problems in two and three dimensions",
+          "statement": "Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world and mathematical problems in two and three dimensions.",
+          "sourcePage": 166,
+          "practice": "Use a worked example aligned to KY.8.G.7, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.8",
+          "code": "KY.8.G.8",
+          "domain": "Geometry",
+          "name": "Apply the Pythagorean Theorem to find the distance between two points in a coordinate system",
+          "statement": "Apply the Pythagorean Theorem to find the distance between two points in a coordinate system.",
+          "sourcePage": 166,
+          "practice": "Use a worked example aligned to KY.8.G.8, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.G.9",
+          "code": "KY.8.G.9",
+          "domain": "Geometry",
+          "name": "Apply the formulas for the volumes and surface areas of cones, cylinders and spheres and use them to solve real-world and mathematical problems",
+          "statement": "Apply the formulas for the volumes and surface areas of cones, cylinders and spheres and use them to solve real-world and mathematical problems.",
+          "sourcePage": 168,
+          "practice": "Use a worked example aligned to KY.8.G.9, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.SP.1",
+          "code": "KY.8.SP.1",
+          "domain": "Statistics and Probability",
+          "name": "Construct and interpret scatter plots for bivariate numerical data to investigate patterns of association between two quantities",
+          "statement": "Construct and interpret scatter plots for bivariate numerical data to investigate patterns of association between two quantities. Describe patterns such as clustering, outliers, positive or negative association, linear association and nonlinear association.",
+          "sourcePage": 169,
+          "practice": "Use a worked example aligned to KY.8.SP.1, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.SP.2",
+          "code": "KY.8.SP.2",
+          "domain": "Statistics and Probability",
+          "name": "Know that lines are widely used to model relationships between two quantitative variables",
+          "statement": "Know that lines are widely used to model relationships between two quantitative variables. For scatter plots that suggest a linear association, informally fit a line and informally assess the model fit by judging the closeness of the data points to the line.",
+          "sourcePage": 169,
+          "practice": "Use a worked example aligned to KY.8.SP.2, then have the student solve a similar problem and explain their reasoning."
+        },
+        {
+          "id": "8.SP.3",
+          "code": "KY.8.SP.3",
+          "domain": "Statistics and Probability",
+          "name": "Use the equation of a linear model to solve problems in the context of bivariate numerical data, interpreting the slope and intercept",
+          "statement": "Use the equation of a linear model to solve problems in the context of bivariate numerical data, interpreting the slope and intercept.",
+          "sourcePage": 169,
+          "practice": "Use a worked example aligned to KY.8.SP.3, then have the student solve a similar problem and explain their reasoning."
+        }
+      ]
+    },
+    {
+      "id": "HS",
+      "label": "High school (standards organized by conceptual category)",
+      "skills": [
+        {
+          "id": "HS.N.Q.1",
+          "code": "KY.HS.N.Q.1",
+          "domain": "Number and Quantity",
+          "name": "Use units to understand and solve problems",
+          "sample": {
+            "prompt": "A runner travels 1.5 kilometers in 6 minutes. What is the runner's average speed in meters per minute?",
+            "answer": "250 meters per minute",
+            "steps": [
+              "Convert 1.5 kilometers to 1,500 meters.",
+              "Divide distance by time: 1,500 ÷ 6 = 250 meters per minute."
+            ]
+          },
+          "practice": "Track units through each calculation and use conversions before comparing quantities."
+        },
+        {
+          "id": "HS.A.REI.3",
+          "code": "KY.HS.A.REI.3",
+          "domain": "Algebra",
+          "name": "Solve linear equations and inequalities in one variable",
+          "sample": {
+            "prompt": "Solve 4x + 7 = 31.",
+            "answer": "x = 6",
+            "steps": [
+              "Subtract 7 from both sides: 4x = 24.",
+              "Divide both sides by 4: x = 6.",
+              "Substitution gives 4(6) + 7 = 31."
+            ]
+          },
+          "practice": "Apply the same operation to both sides and verify solutions by substitution."
+        },
+        {
+          "id": "HS.F.IF.4",
+          "code": "KY.HS.F.IF.4",
+          "domain": "Functions",
+          "name": "Interpret key features of a function from its graph or context",
+          "sample": {
+            "prompt": "The function h(t) = -5t² + 20t models an object's height in meters after t seconds. At what time does it reach its maximum height?",
+            "answer": "2 seconds",
+            "steps": [
+              "For a quadratic at² + bt + c, the vertex occurs at t = -b/(2a).",
+              "Substitute a = -5 and b = 20: t = -20/(2 × -5) = 2 seconds."
+            ]
+          },
+          "practice": "Connect features in a function's equation, graph, and context; explain what each feature means."
+        },
+        {
+          "id": "HS.G.SRT.8",
+          "code": "KY.HS.G.SRT.8",
+          "domain": "Geometry",
+          "name": "Use trigonometric ratios to solve right-triangle problems",
+          "sample": {
+            "prompt": "A right triangle has an angle of 30° and a hypotenuse of 10 cm. What is the length of the side opposite the angle?",
+            "answer": "5 cm",
+            "steps": [
+              "Use sine: sin(30°) = opposite / hypotenuse.",
+              "The opposite side is 10 × sin(30°) = 10 × 0.5 = 5 cm."
+            ]
+          },
+          "practice": "Label the opposite, adjacent, and hypotenuse sides before selecting a trigonometric ratio."
+        },
+        {
+          "id": "HS.S.ID.6",
+          "code": "KY.HS.S.ID.6",
+          "domain": "Statistics and Probability",
+          "name": "Represent and interpret data with a linear model",
+          "sample": {
+            "prompt": "A data set is modeled by y = 2x + 3. What value does the model predict for y when x = 5?",
+            "answer": "13",
+            "steps": [
+              "Substitute x = 5 into the model: y = 2(5) + 3.",
+              "Calculate: y = 10 + 3 = 13."
+            ]
+          },
+          "practice": "Substitute values into a model and describe what its predictions mean in the data context."
+        },
+        {
+          "id": "HS.C.1",
+          "code": "KY.HS.C.1",
+          "domain": "Calculus",
+          "name": "Interpret the derivative as an instantaneous rate of change",
+          "sample": {
+            "prompt": "A position function is s(t) = t² + 3t. What is the instantaneous velocity at t = 2?",
+            "answer": "7",
+            "steps": [
+              "Differentiate: s'(t) = 2t + 3.",
+              "Evaluate at t = 2: s'(2) = 2(2) + 3 = 7."
+            ]
+          },
+          "practice": "Connect a derivative's value to the instantaneous rate of change in the function's context."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta name="description" content="Generate a targeted math lesson plan for a Kentucky standard a student is learning.">
+    <title>Intervention — Lesson planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Intervention home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>intervention<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html#students">Student tracker</a>
+        <a href="index.html#setup">Assessment</a>
+        <a href="lesson.html" aria-current="page">Lesson planner</a>
+      </nav>
+      <a class="top-cta" href="#lesson-planner">Plan a lesson <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="lesson-section" id="lesson-planner">
+        <div class="lesson-intro">
+          <div class="eyebrow">TARGETED INSTRUCTION</div>
+          <h1>Turn a learning need<br>into a <span>teaching plan.</span></h1>
+          <p>Choose a student and one skill marked Not started or Needs work. Intervention will create a practical, standards-aligned lesson plan for that target.</p>
+        </div>
+
+        <form class="lesson-card" id="lesson-form">
+          <div class="lesson-form-grid">
+            <label class="field">
+              <span class="field-label">Student</span>
+              <span class="select-wrap"><select id="lesson-student" required disabled aria-label="Choose a student"><option value="">Loading students…</option></select><span aria-hidden="true">⌄</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Skill to teach</span>
+              <span class="select-wrap"><select id="lesson-skill" required disabled aria-label="Choose an eligible skill"><option value="">Choose a student first</option></select><span aria-hidden="true">⌄</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Lesson length</span>
+              <span class="select-wrap"><select id="lesson-duration" aria-label="Lesson length"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><span aria-hidden="true">⌄</span></span>
+            </label>
+          </div>
+
+          <p class="lesson-empty" id="lesson-empty" role="status">Loading students and Kentucky standards…</p>
+          <div class="lesson-context" id="lesson-context" hidden>
+            <div class="lesson-context-heading">
+              <span class="lesson-standard-code" id="lesson-standard-code"></span>
+              <span class="lesson-status-badge" id="lesson-status"></span>
+            </div>
+            <h2 id="lesson-skill-name"></h2>
+            <details>
+              <summary>View full standard text</summary>
+              <p id="lesson-standard-statement"></p>
+            </details>
+          </div>
+
+          <p class="form-error" id="lesson-error" role="alert" hidden></p>
+          <div class="lesson-form-footer">
+            <p class="privacy-note">The AI receives the selected grade, standard and progress status, lesson length, generated lesson, and chat messages. Student names and assessment responses stay in this browser; don’t include identifying details in chat.</p>
+            <button class="generate-button" id="lesson-generate" type="submit" disabled>
+              <span>Generate lesson plan with AI</span><span class="button-arrow" aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </form>
+
+        <section class="lesson-result" id="lesson-result" aria-live="polite" hidden>
+          <header class="lesson-result-heading">
+            <div class="eyebrow">AI-GENERATED LESSON PLAN</div>
+            <h2 id="plan-title"></h2>
+            <p id="plan-subtitle"></p>
+          </header>
+          <article class="lesson-objective">
+            <span class="eyebrow">LEARNING OBJECTIVE</span>
+            <p id="plan-objective"></p>
+          </article>
+          <div class="lesson-materials">
+            <h3>Materials</h3>
+            <ul id="plan-materials"></ul>
+          </div>
+          <div class="lesson-steps" id="plan-steps"></div>
+          <div class="lesson-check">
+            <div>
+              <span class="eyebrow">CHECK FOR UNDERSTANDING</span>
+              <p id="plan-check-prompt"></p>
+            </div>
+            <div>
+              <h3>Look for</h3>
+              <p id="plan-check-evidence"></p>
+            </div>
+            <div>
+              <h3>If the student is not there yet</h3>
+              <p id="plan-check-next"></p>
+            </div>
+          </div>
+          <div class="lesson-next-steps">
+            <article><h3>Additional support</h3><p id="plan-support"></p></article>
+            <article><h3>Extension</h3><p id="plan-extension"></p></article>
+          </div>
+          <section class="lesson-chat" id="lesson-chat" aria-labelledby="lesson-chat-title" hidden>
+            <header class="lesson-chat-heading">
+              <div class="eyebrow">AI INSTRUCTIONAL SUPPORT</div>
+              <h2 id="lesson-chat-title">Ask about this lesson</h2>
+              <p>Get help adapting the lesson, explaining a concept, or planning another example. This conversation is temporary and resets when you generate a new lesson or reload the page.</p>
+            </header>
+            <div class="lesson-chat-messages" id="lesson-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+              <p class="lesson-chat-empty" id="lesson-chat-empty">Try asking for a scaffold, a different example, or a way to check understanding.</p>
+            </div>
+            <p class="lesson-chat-error" id="lesson-chat-error" role="alert" hidden></p>
+            <form class="lesson-chat-form" id="lesson-chat-form">
+              <label class="field" for="lesson-chat-input">
+                <span class="field-label">Your question</span>
+                <textarea id="lesson-chat-input" rows="3" maxlength="1200" placeholder="How could I make the guided practice more visual?" required></textarea>
+              </label>
+              <div class="lesson-chat-footer">
+                <p class="privacy-note">Avoid student names or other identifying information.</p>
+                <button class="generate-button" id="lesson-chat-send" type="submit">
+                  <span>Ask AI</span><span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+          </section>
+          <p class="lesson-disclaimer">Review and adapt this AI-generated plan to the student’s needs and your classroom context.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">I</span><span>intervention<span class="brand-dot">.</span></span></a>
+      <span>Kentucky math standards · teacher-guided planning</span>
+      <span>Student names and assessment responses stay in this browser.</span>
+    </footer>
+    <script src="lesson.js"></script>
+  </body>
+</html>
