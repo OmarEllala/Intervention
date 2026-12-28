@@ -7,8 +7,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
 MAX_REQUEST_BYTES = 16_000
 MAX_LESSON_CHAT_REQUEST_BYTES = 32_000
 MAX_LESSON_CHAT_MESSAGES = 9
